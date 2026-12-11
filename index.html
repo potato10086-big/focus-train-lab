@@ -66,7 +66,7 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
   background:linear-gradient(100deg,#8FEFFF 0%,#DDFF52 92%);
   -webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 .lede{margin:24px 0 0;max-width:46ch;color:var(--dim);font-size:clamp(14px,1.55vw,16.5px);line-height:1.75}
-.lede b{color:#D8E3FF;font-weight:700}
+.lede b{color:#D8E3FF;font-weight:700;white-space:nowrap}
 .hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .fact{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
   border:1px solid var(--line);background:rgba(18,26,48,.5);font-size:12.5px;color:#AAB6D6}
@@ -482,6 +482,61 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
   transition:opacity .3s,transform .3s;box-shadow:0 22px 50px -24px rgba(0,0,0,.9);white-space:nowrap;max-width:92vw}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* 数字闪捕 */
+.mode[data-mode="digits"] .mode-ico{background:rgba(255,184,77,.1);border-color:rgba(255,184,77,.26)}
+.mode[data-mode="track"] .mode-ico{background:rgba(47,224,160,.1);border-color:rgba(47,224,160,.26)}
+
+.digit-stage{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.digit-frame{position:relative;width:min(100%,460px);height:clamp(190px,32vh,290px);border-radius:24px;
+  background:rgba(16,23,44,.6);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.digit-frame::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(55% 55% at 50% 46%,rgba(110,231,255,.08),transparent 70%);pointer-events:none}
+.digit-char{position:relative;font-family:ui-monospace,Consolas,"Courier New",monospace;
+  font-size:clamp(80px,15vw,132px);font-weight:900;line-height:1;letter-spacing:-.04em;color:#EAF0FF;
+  user-select:none;transition:opacity .06s linear;text-shadow:0 0 26px rgba(110,231,255,.18)}
+.digit-char.hide{opacity:0}
+.digit-hint{font-size:11.5px;letter-spacing:.14em;color:var(--dimmer);font-weight:700}
+.digit-pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(100%,460px)}
+.digit-key{aspect-ratio:1.12;border-radius:12px;border:1px solid var(--line);background:rgba(16,23,44,.72);
+  color:#EAF0FF;font-size:22px;font-weight:900;cursor:pointer;font-variant-numeric:tabular-nums;
+  transition:transform .12s,border-color .16s,background .16s,color .16s,box-shadow .16s}
+.digit-key:hover{border-color:var(--line-strong);background:rgba(24,34,62,.92)}
+.digit-key:active{transform:scale(.95)}
+.digit-key[aria-pressed="true"]{background:rgba(221,255,82,.14);border-color:rgba(221,255,82,.55);color:var(--lime);
+  box-shadow:0 0 0 1px rgba(221,255,82,.26),0 10px 26px -16px rgba(221,255,82,.9)}
+.digit-key:disabled{cursor:default;opacity:.85}
+.digit-key.right{border-color:var(--green);background:rgba(47,224,160,.18);color:#B9FFE2}
+.digit-key.wrong{border-color:var(--red);background:rgba(255,94,122,.18);color:#FFC7D1}
+.digit-recall-head{font-size:13.5px;color:var(--dim);line-height:1.7;text-align:center;max-width:40ch}
+.digit-recall-head b{color:#fff}
+.digit-recall-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;width:100%;margin-top:2px}
+.digit-select{font-size:12px;color:var(--dimmer);font-variant-numeric:tabular-nums}
+.digit-recall-foot .btn-solid{flex:0 0 auto}
+
+/* 视觉追踪 */
+.track-wrap{position:relative;width:min(100%,min(88vw,520px),max(240px,calc(100vh - 310px)));aspect-ratio:1;
+  border-radius:24px;background:radial-gradient(circle at 50% 45%,rgba(20,32,60,.92),rgba(8,13,27,.96) 70%);
+  border:1px solid var(--line);overflow:hidden}
+.track-wrap canvas{width:100%;height:100%;display:block;touch-action:manipulation;cursor:default}
+.track-wrap.answering canvas{cursor:pointer}
+.track-pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;width:min(100%,460px);margin-top:12px}
+.track-pad[hidden],.track-actions[hidden]{display:none}
+.track-num{height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(16,23,44,.72);
+  color:#DCE4FA;font-size:14px;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums;
+  transition:transform .12s,border-color .16s,background .16s,color .16s}
+.track-num:hover{border-color:var(--line-strong);background:rgba(24,34,62,.92)}
+.track-num:active{transform:scale(.95)}
+.track-num[aria-pressed="true"]{background:rgba(255,184,77,.16);border-color:rgba(255,184,77,.55);color:var(--amber)}
+.track-num.right{border-color:var(--green);background:rgba(47,224,160,.18);color:#B9FFE2}
+.track-num.wrong{border-color:var(--red);background:rgba(255,94,122,.18);color:#FFC7D1}
+.track-num:disabled{cursor:default;opacity:.85}
+.track-actions{display:flex;justify-content:center;margin-top:12px;width:100%}
+.track-actions .btn-solid{padding:12px 26px;font-size:13.5px}
+.track-actions .btn-solid:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+
+.res-row[data-m="digits"] .bar i{background:linear-gradient(90deg,#FFB84D,#FFD89E)}
+.res-row[data-m="track"] .bar i{background:linear-gradient(90deg,#2FE0A0,#A7FFD8)}
+
 /* ========== 响应式 ========== */
 @media (max-width:900px){
   .hero{grid-template-columns:1fr}
@@ -508,6 +563,13 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
   .next-num{min-width:40px;height:40px;font-size:19px;padding:0 10px}
   .next-lbl{font-size:12px}
   .schulte-foot{margin-top:10px}
+  .digit-frame{height:140px}
+  .digit-char{font-size:70px}
+  .digit-pad{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .digit-key{aspect-ratio:1;font-size:16px}
+  .track-wrap{width:min(100%,min(54vh,340px),calc(100vw - 300px))}
+  .track-pad{grid-template-columns:repeat(12,minmax(0,1fr));margin-top:6px}
+  .track-num{height:30px;font-size:11px}
 }
 @media (max-width:560px){
   .level{min-width:132px}
@@ -524,6 +586,9 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
   .rec{grid-template-columns:82px 1fr auto;gap:8px}
   .board-row .sc{font-size:19px}
   .toast{white-space:normal;text-align:center}
+  .digit-key{font-size:18px}
+  .digit-recall-foot{gap:10px}
+  .track-num{height:44px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
@@ -551,13 +616,13 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
         <div class="kicker">Attention Training Lab</div>
         <h1>把注意力<span class="l2">练成肌肉</span></h1>
         <p class="lede">
-          三种心理学经典任务：<b>色字干扰</b>测你能不能压住冲动、<b>舒尔特方格</b>测你的视觉搜索速度、<b>拆字识别</b>测你把碎片拼成整体的能力。
-          选一个难度，看看你的大脑还能撑多久。
+          五种经典注意力任务：<b>色字干扰</b>、<b>舒尔特方格</b>、<b>拆字识别</b>、<b>数字闪捕</b>、<b>视觉追踪</b>。
+          各练一种能力，选个难度开始。
         </p>
         <div class="hero-facts">
           <span class="fact"><i></i>5 档难度</span>
-          <span class="fact"><i></i>3 个科目 · 4 种变体</span>
-          <span class="fact"><i></i>一局约 3 分钟</span>
+          <span class="fact"><i></i>5 个科目 · 4 种变体</span>
+          <span class="fact"><i></i>一局约 2–4 分钟</span>
           <span class="fact"><i></i>每人一个档案</span>
         </div>
       </div>
@@ -586,7 +651,7 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
     <div class="sec">
       <div class="sec-head">
         <span class="num">01</span><h2>选择难度</h2>
-        <span class="hint">五档 · 通关前一档 60 分解锁下一档</span>
+        <span class="hint">五档 · 整场 ≥80 分且每科 ≥70 才解锁下一档</span>
       </div>
       <div class="levels" id="levels" role="group" aria-label="难度选择"></div>
       <div class="scroll-hint">← 左右滑动查看全部 5 档 →</div>
@@ -610,7 +675,7 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
   <!-- ============ 关卡说明 ============ -->
   <section id="screen-brief" class="screen">
     <div class="brief-wrap">
-      <div class="brief-step" id="briefStep">科目 1 / 3</div>
+      <div class="brief-step" id="briefStep">科目 1 / 5</div>
       <h2 class="brief-title" id="briefTitle"></h2>
       <p class="brief-sub" id="briefSub"></p>
       <div class="brief-rules" id="briefRules"></div>
@@ -626,7 +691,7 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
     <div class="play-wrap">
       <div class="play-top">
         <div class="pt-left">
-          <div class="stage-lbl" id="stageLbl">科目 1 / 3</div>
+          <div class="stage-lbl" id="stageLbl">科目 1 / 5</div>
           <h3 id="playTitle">色字干扰</h3>
         </div>
         <div class="pt-right">
@@ -809,23 +874,33 @@ const LEVELS = [
   { id:1, name:"新手", tag:"先熟悉节奏，不卡时间",
     stroop:{ n:10, sec:0,    reverse:0,    colors:4 },
     schulte:{ n:3, hex:9,  target:6  },
-    radical:{ n:8,  sec:0,   options:4, reverse:0 } },
+    radical:{ n:8,  sec:0,   options:4, reverse:0 },
+    digits:{ sec:30, rate:1.5, count:4 },
+    track:{ n:8,  k:2, sec:6,  speed:80 } },
   { id:2, name:"入门", tag:"开始上点压力，每题限时",
     stroop:{ n:10, sec:6,    reverse:0,    colors:4 },
     schulte:{ n:4, hex:12, target:11 },
-    radical:{ n:8,  sec:8,   options:4, reverse:0 } },
+    radical:{ n:8,  sec:8,   options:4, reverse:0 },
+    digits:{ sec:30, rate:1.7, count:4 },
+    track:{ n:9,  k:2, sec:7,  speed:95 } },
   { id:3, name:"标准", tag:"日常大脑体检，加入反转题",
     stroop:{ n:12, sec:4.5,  reverse:0.3,  colors:5 },
     schulte:{ n:5, hex:16, target:22 },
-    radical:{ n:10, sec:6,   options:5, reverse:0.2 } },
+    radical:{ n:10, sec:6,   options:5, reverse:0.2 },
+    digits:{ sec:30, rate:2.0, count:5 },
+    track:{ n:10, k:3, sec:8,  speed:110 } },
   { id:4, name:"挑战", tag:"反应开始吃紧，六种颜色",
     stroop:{ n:14, sec:3.2,  reverse:0.4,  colors:6 },
     schulte:{ n:6, hex:20, target:35 },
-    radical:{ n:10, sec:4,   options:6, reverse:0.4 } },
+    radical:{ n:10, sec:4,   options:6, reverse:0.4 },
+    digits:{ sec:30, rate:2.4, count:5 },
+    track:{ n:11, k:3, sec:9,  speed:125 } },
   { id:5, name:"大师", tag:"两秒出头一题，稳住就算赢",
     stroop:{ n:16, sec:2.4,  reverse:0.5,  colors:6 },
     schulte:{ n:7, hex:25, target:52 },
-    radical:{ n:12, sec:3,   options:6, reverse:0.5 } }
+    radical:{ n:12, sec:3,   options:6, reverse:0.5 },
+    digits:{ sec:30, rate:2.8, count:5 },
+    track:{ n:12, k:4, sec:10, speed:140 } }
 ];
 
 const RADICALS = [
@@ -857,10 +932,16 @@ const META = {
     icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#DDFF52" stroke-width="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M9 2.5v19M15 2.5v19M2.5 9h19M2.5 15h19"/></svg>' },
   radical:{ name:"拆字识别", en:"Radical Assembly",
     desc:"给部件拼成整字，或者给整字选部件。认整体比认零件快，这就是「字优效应」。",
-    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#FF86C8" stroke-width="1.6"><rect x="2" y="5" width="8" height="14" rx="2"/><rect x="14" y="5" width="8" height="14" rx="2"/><path d="M11.2 12h1.6"/></svg>' }
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#FF86C8" stroke-width="1.6"><rect x="2" y="5" width="8" height="14" rx="2"/><rect x="14" y="5" width="8" height="14" rx="2"/><path d="M11.2 12h1.6"/></svg>' },
+  digits:{ name:"数字闪捕", en:"Digit Flash",
+    desc:"字母流里会闪过几个数字，30 秒后凭记忆把它们选出来。练的是持续注意和工作记忆。",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#FFB84D" stroke-width="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7 9.5L9.2 15M7 15h4.4M14 9.5h3.2L14.8 15H18"/></svg>' },
+  track:{ name:"视觉追踪", en:"Multiple Object Tracking",
+    desc:"几个球先亮一下，然后混在一起乱跑。停下来后，点出刚才亮过的那几个球的编号。",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#2FE0A0" stroke-width="1.6"><circle cx="7" cy="7" r="3.2" fill="rgba(47,224,160,.24)"/><circle cx="17.5" cy="8.5" r="2.4"/><circle cx="8.5" cy="17.5" r="2.4"/><circle cx="17" cy="17" r="2.4"/><path d="M10.2 10.2l2.2 2.2M14.6 12.6l1.2 1.2" stroke-dasharray="1.5 1.5"/></svg>' }
 };
 
-const ORDER = ["stroop","schulte","radical"];
+const ORDER = ["stroop","schulte","radical","digits","track"];
 const VARIANTS = [
   { id:"asc",     label:"数字正序：1 → N 顺序点",              short:"1→N" },
   { id:"desc",    label:"数字倒序：N → 1 倒着点",              short:"N→1" },
@@ -868,7 +949,10 @@ const VARIANTS = [
   { id:"hex",     label:"六边形不规则：没有网格线，靠轮廓定位", short:"⬡ 六边形" }
 ];
 const STORE_KEY = "focus-train-lab-v1";
-const UNLOCK_THRESHOLD = 60;
+const UNLOCK_TOTAL = 80;
+const UNLOCK_SUBJECT = 70;
+const UNLOCK_RULE = "整场 ≥" + UNLOCK_TOTAL + " 分且每科 ≥" + UNLOCK_SUBJECT + " 分";
+const UNLOCK_SHORT = "整场 ≥" + UNLOCK_TOTAL + " · 每科 ≥" + UNLOCK_SUBJECT;
 
 /* ==================================================================
    二、小工具
@@ -881,6 +965,19 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const pad2 = n => (n < 10 ? "0" : "") + n;
 const fmtTime = ms => { const t = Math.max(0, ms) / 1000; return pad2(Math.floor(t)) + "." + Math.floor((t % 1) * 10); };
 const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
+/* 整场题量：给难度卡一个能看出递进的数字 */
+function levelItems(lv){
+  return lv.stroop.n + lv.radical.n + lv.schulte.n * lv.schulte.n + lv.digits.count + lv.track.k;
+}
+
+/* 解锁判定：必须整场、五科都参加、总分 ≥80、且没有一科低于 70 */
+function unlockEligible(results, mode){
+  if (mode !== "full" || !Array.isArray(results) || results.length !== ORDER.length) return false;
+  if (!results.every(x => x && typeof x.score === "number" && x.score >= UNLOCK_SUBJECT)) return false;
+  const total = results.reduce((a, b) => a + b.score, 0) / results.length;
+  return total >= UNLOCK_TOTAL;
+}
 
 function toast(msg){
   const el = $("#toast");
@@ -1016,8 +1113,23 @@ function P(){
 
 const S = {
   level: 1, queue: [], qi: 0, results: [], round: null, mode: "full",
-  briefTimer: 0, raf: 0, variant: "asc"
+  briefTimer: 0, raf: 0, variant: "asc", roundSeq: 0,
+  paused: false, pendingBegin: false
 };
+
+/* 延时回调带上「这一局的序号」：用户退出/开新局后，旧回调不会误伤新局；
+   切到别的标签页时先排队，回来再执行，避免暂停期间把题跳过去 */
+function roundLater(seq, ms, fn){
+  setTimeout(() => {
+    const r = S.round;
+    if (!r || r.seq !== seq) return;
+    if (S.paused){
+      (r.deferred = r.deferred || []).push(fn);
+      return;
+    }
+    fn();
+  }, ms);
+}
 
 function showScreen(name){
   $$(".screen").forEach(el => el.classList.toggle("is-active", el.id === "screen-" + name));
@@ -1042,7 +1154,7 @@ function renderLevels(){
     b.dataset.level = lv.id;
     if (locked){
       b.setAttribute("aria-disabled", "true");
-      b.setAttribute("title", "通关 LV." + (lv.id - 1) + " 60 分解锁");
+      b.setAttribute("title", "通关 LV." + (lv.id - 1) + "（" + UNLOCK_SHORT + "）解锁");
     }
     const bars = [];
     for (let i = 1; i <= 5; i++) bars.push('<i class="' + (i <= lv.id ? "on" : "") + '"></i>');
@@ -1051,11 +1163,10 @@ function renderLevels(){
         (locked ? '<span class="lv-lock">🔒</span>' : '<span class="lv-bars" aria-hidden="true">' + bars.join("") + '</span>') +
       '</div>' +
       '<div class="lv-name">' + lv.name + '</div>' +
-      '<div class="lv-tag">' + (locked ? "🔒 通关 LV." + (lv.id - 1) + " 解锁" : lv.tag) + '</div>' +
-      '<div class="lv-spec"><span>' + lv.stroop.n + ' 题</span><span>' +
-        (lv.stroop.sec ? lv.stroop.sec + 's' : '不限时') + '</span></div>';
+      '<div class="lv-tag">' + (locked ? "🔒 " + UNLOCK_SHORT + " 解锁" : lv.tag) + '</div>' +
+      '<div class="lv-spec"><span>5 科</span><span>约 ' + levelItems(lv) + ' 题</span></div>';
     b.addEventListener("click", () => {
-      if (locked){ SFX.wrong(); toast("先通关 LV." + (lv.id - 1) + "（60 分以上）才能解锁"); return; }
+      if (locked){ SFX.wrong(); toast("先通关 LV." + (lv.id - 1) + "（" + UNLOCK_RULE + "）才能解锁"); return; }
       S.level = lv.id;
       SFX.tick();
       $$(".level").forEach(x => x.setAttribute("aria-pressed", String(Number(x.dataset.level) === S.level)));
@@ -1091,6 +1202,8 @@ function renderModes(){
       else meta = lv.schulte.n + "×" + lv.schulte.n + " · 目标 " + lv.schulte.target + "s";
     }
     if (id === "radical") meta = lv.radical.n + " 题 · " + (lv.radical.sec ? lv.radical.sec + "s/题" : "不限时");
+    if (id === "digits")  meta = lv.digits.sec + " 秒 · 闪过 " + lv.digits.count + " 个数字";
+    if (id === "track")   meta = lv.track.n + " 个球 · 追踪 " + lv.track.k + " 个 · " + lv.track.sec + "s";
 
     const variantRow = id === "schulte"
       ? '<div class="variant-label">玩法<span>点一下切换</span></div>' +
@@ -1151,6 +1264,7 @@ function startSession(mode){
   S.queue = mode === "full" ? ORDER.slice() : [mode];
   S.qi = 0;
   S.results = [];
+  S.pendingBegin = false;
   S.variant = store.variant || "asc";
   SFX.tick();
   beginRound();
@@ -1194,6 +1308,17 @@ function beginRound(){
     rules.push("遇到标了「反」的题，改成<b>看整字选部件</b>。");
     rules.push(lv.radical.sec ? "每题 <b>" + lv.radical.sec + " 秒</b>，超时算错。" : "不限时，但反应越快分越高。");
   }
+  if (id === "digits"){
+    rules.push("屏幕中央会连续闪过<b>英文字母</b>，字母流里偶尔混进一个<b>数字</b>。");
+    rules.push("看到数字就在心里记一下，<b>" + lv.digits.sec + " 秒</b>后从 0–9 里选出你见过的。");
+    rules.push("本局数字<b>不会重复</b>；选错会扣分，不确定的别乱选。");
+  }
+  if (id === "track"){
+    rules.push("开始时有 <b>" + lv.track.k + " 个球会亮起</b>，先记住它们的位置。");
+    rules.push("亮光消失后，<b>" + lv.track.n + " 个球</b>一起移动 <b>" + lv.track.sec + " 秒</b>，途中长得完全一样。");
+    rules.push("停下来后每颗球会显示编号，点出刚才亮过的那 <b>" + lv.track.k + " 个</b>。");
+    rules.push("最多只能选 <b>" + lv.track.k + " 个</b>，选错会占掉名额。");
+  }
   let rulesHtml = rules.map(r => '<div class="rule"><span class="dot"></span><span>' + r + '</span></div>').join("");
   if (id === "schulte"){
     rulesHtml += '<div class="rule" style="display:block"><div style="margin-bottom:9px">想换玩法？点一下直接换：</div>' +
@@ -1219,6 +1344,7 @@ function beginRound(){
   $("#countdown").innerHTML = cd + "<small>秒后开始</small>";
   clearInterval(S.briefTimer);
   S.briefTimer = setInterval(() => {
+    if (S.paused) return;                 // 切标签页时倒计时也停住
     cd--;
     if (cd <= 0){ clearInterval(S.briefTimer); startRound(id); }
     else { SFX.tick(); $("#countdown").innerHTML = cd + "<small>秒后开始</small>"; }
@@ -1231,15 +1357,20 @@ $("#skipBriefBtn").addEventListener("click", () => {
 });
 
 function startRound(id){
+  // 倒计时到 0 与「立即开始」同时触发时，只让第一下生效
+  if (S.round && S.round.running) return;
   clearInterval(S.briefTimer);
   const lv = LEVELS[S.level - 1];
   const cfg = lv[id];
 
   S.round = {
-    id: id, cfg: cfg, t0: performance.now(), qStart: 0, qi: 0,
+    id: id, seq: ++S.roundSeq, cfg: cfg, t0: performance.now(), qStart: 0, qi: 0,
     items: [], logs: [], errors: 0, penalty: 0,
     step: 0, seq: [], locked: false, running: true, pausedAt: 0, end: 0,
-    variant: id === "schulte" ? S.variant : null
+    variant: id === "schulte" ? S.variant : null,
+    /* 新科目共用：gameT 只在运行中累加，切标签页不会偷跑 */
+    gameT: 0, lastNow: 0, phase: "", targets: [], picked: [],
+    balls: [], numOf: [], trackLocked: false, hits: 0
   };
 
   $("#stageLbl").textContent = S.mode === "full" ? "科目 " + (S.qi + 1) + " / " + S.queue.length : "单项练习 · LV." + S.level;
@@ -1247,9 +1378,11 @@ function startRound(id){
   $("#playTimer").textContent = "00.0";
   $("#playTimer").classList.remove("warn");
   const isTouch = window.matchMedia("(hover:none)").matches || window.innerWidth <= 560;
-  $("#footHint").textContent = id === "schulte"
-    ? "按顺序点击目标"
-    : (isTouch ? "直接点选项作答" : "数字键 1–6 也能选");
+  $("#footHint").textContent =
+    id === "schulte" ? "按顺序点击目标" :
+    id === "digits"  ? "看到数字就记住它" :
+    id === "track"   ? "先盯住亮起来的球" :
+    (isTouch ? "直接点选项作答" : "数字键 1–6 也能选");
   $("#stage").innerHTML = "";
   document.querySelector(".hex-wrap") && ($(".hex-wrap").innerHTML = "");
 
@@ -1258,6 +1391,8 @@ function startRound(id){
   if (id === "stroop")  setupStroop();
   if (id === "schulte") setupSchulte();
   if (id === "radical") setupRadical();
+  if (id === "digits")  setupDigits();
+  if (id === "track")   setupTrack();
 
   startClock();
 }
@@ -1275,6 +1410,9 @@ function startClock(){
 function updateClock(now){
   const r = S.round;
   if (!r) return;
+
+  if (r.id === "digits"){ updateDigits(now); return; }
+  if (r.id === "track"){ updateTrack(now); return; }
 
   if (r.id === "schulte"){
     const used = now - r.t0 + r.penalty;
@@ -1329,7 +1467,7 @@ function answerTimeout(){
   $$(".rad-opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "1") o.classList.add("right"); });
   SFX.wrong();
   toast("超时了 · 这一题不计分");
-  setTimeout(nextQuestion, 560);
+  roundLater(r.seq, 560, nextQuestion);
 }
 
 /* ==================================================================
@@ -1416,7 +1554,7 @@ function answerStroop(btn, color, answerName){
   if (!ok){ btn.classList.add("wrong"); $("#stroopCard").classList.add("shake"); r.errors++; SFX.wrong(); }
   else { $("#stroopCard").classList.add("ok"); SFX.correct(); }
 
-  setTimeout(nextQuestion, ok ? 260 : 520);
+  roundLater(r.seq, ok ? 260 : 520, nextQuestion);
 }
 
 /* ==================================================================
@@ -1506,7 +1644,7 @@ function finishSchulte(){
   $$(".cell").forEach(c => c.classList.add("done"));
   const gridEl = $("#grid"); if (gridEl) gridEl.classList.add("cleared");
   SFX.finish();
-  setTimeout(finishRound, 340);
+  roundLater(r.seq, 340, finishRound);
 }
 
 /* ---------- 六边形不规则 ---------- */
@@ -1710,7 +1848,590 @@ function answerRadical(btn, ok){
   if (!ok){ btn.classList.add("wrong"); r.errors++; SFX.wrong(); toast("不是这个 · 想一下整体"); }
   else SFX.correct();
 
-  setTimeout(nextQuestion, ok ? 300 : 620);
+  roundLater(r.seq, ok ? 300 : 620, nextQuestion);
+}
+
+/* ==================================================================
+   十点一、科目四：数字闪捕
+   ================================================================== */
+
+const DIGIT_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";   // 去掉 I / O，字母本身不参与判分，只是干扰流
+
+/* 把 count 个数字分散到 slots 个位置里，保证彼此至少隔 minGap 格 */
+function pickDigitSlots(slots, count, minGap){
+  const margin = 3;
+  const usable = Math.max(count, slots - margin * 2);
+  for (let attempt = 0; attempt < 80; attempt++){
+    const pos = [];
+    for (let i = 0; i < count; i++){
+      const a = margin + Math.floor(usable * i / count);
+      const b = margin + Math.floor(usable * (i + 1) / count) - 1;
+      pos.push(a + Math.floor(Math.random() * Math.max(1, b - a + 1)));
+    }
+    pos.sort((x, y) => x - y);
+    let ok = true;
+    for (let i = 0; i < pos.length; i++){
+      if (i && pos[i] - pos[i - 1] < minGap){ ok = false; break; }
+    }
+    if (ok) return pos;
+  }
+  return Array.from({ length:count }, (_, i) => margin + Math.round(usable * (i + 0.5) / count));
+}
+
+function setupDigits(){
+  const r = S.round;
+  const cfg = r.cfg;
+  const slotMs = 1000 / cfg.rate;
+  const slots = Math.round(cfg.sec * 1000 / slotMs);
+  const minGap = Math.max(3, Math.round(cfg.rate * 2.4));
+  const pos = pickDigitSlots(slots, cfg.count, minGap);
+  const targetPool = shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0, cfg.count);
+
+  const items = [];
+  let lastLetter = "";
+  for (let i = 0; i < slots; i++){
+    const at = pos.indexOf(i);
+    if (at > -1){
+      items.push({ ch:String(targetPool[at]), digit:true });
+      lastLetter = "";
+    } else {
+      let ch = DIGIT_LETTERS[Math.floor(Math.random() * DIGIT_LETTERS.length)];
+      let guard = 0;
+      while (ch === lastLetter && guard++ < 8){
+        ch = DIGIT_LETTERS[Math.floor(Math.random() * DIGIT_LETTERS.length)];
+      }
+      items.push({ ch:ch, digit:false });
+      lastLetter = ch;
+    }
+  }
+
+  r.items = items;
+  r.targets = targetPool.slice();
+  r.picked = [];
+  r.phase = "stream";
+  r.qi = 0;
+  r.gameT = 0;
+  r.lastNow = 0;
+
+  $("#playProg").textContent = "注视中";
+  $("#prompt").className = "prompt";
+  $("#prompt").innerHTML = "盯住中央 · 字母里会闪过 <b>数字</b>";
+  $("#timerFill").style.width = "100%";
+  $("#timerFill").classList.remove("low");
+  $("#stage").innerHTML =
+    '<div class="digit-stage">' +
+      '<div class="digit-frame"><span class="digit-char" id="digitChar"></span></div>' +
+      '<div class="digit-hint">30 秒 · 看到数字就在心里记一下</div>' +
+    '</div>';
+}
+
+function updateDigits(now){
+  const r = S.round;
+  if (!r || r.phase === "recall") return;
+  if (!r.lastNow) r.lastNow = now;
+  const dt = Math.min(60, Math.max(0, now - r.lastNow));
+  r.lastNow = now;
+  r.gameT += dt;
+
+  const total = r.cfg.sec * 1000;
+  const remain = Math.max(0, total - r.gameT);
+  $("#playTimer").textContent = fmtTime(remain);
+  const ratio = clamp(remain / total, 0, 1);
+  $("#timerFill").style.width = (ratio * 100) + "%";
+  $("#timerFill").classList.toggle("low", ratio < 0.2);
+  $("#playTimer").classList.toggle("warn", ratio < 0.2);
+
+  if (r.gameT >= total){ enterDigitRecall(); return; }
+
+  const slotMs = 1000 / r.cfg.rate;
+  const idx = Math.floor(r.gameT / slotMs);
+  const item = r.items[idx];
+  const chEl = $("#digitChar");
+  if (!chEl) return;
+  if (!item){ chEl.classList.add("hide"); return; }
+
+  const local = (r.gameT - idx * slotMs) / slotMs;
+  // 字母亮 96% 的格长；数字只亮 42%，更像「闪一下」
+  const visible = item.digit ? local < 0.42 : local < 0.96;
+  if (chEl.textContent !== item.ch) chEl.textContent = item.ch;
+  chEl.classList.toggle("hide", !visible);
+}
+
+function enterDigitRecall(){
+  const r = S.round;
+  if (!r || r.phase === "recall") return;
+  r.phase = "recall";
+  r.picked = [];
+  r.end = performance.now();
+
+  const chEl = $("#digitChar");
+  if (chEl) chEl.classList.add("hide");
+  $("#playTimer").textContent = "回忆";
+  $("#playTimer").classList.remove("warn");
+  $("#timerFill").style.width = "100%";
+  $("#timerFill").classList.remove("low");
+  $("#playProg").textContent = "选择数字";
+  $("#prompt").className = "prompt";
+  $("#prompt").innerHTML = "刚才闪过哪些数字？<b>选出来</b>";
+  $("#footHint").textContent = "点数字选中 · 再点一次取消";
+
+  $("#stage").innerHTML =
+    '<div class="digit-stage">' +
+      '<div class="digit-recall-head">从 <b>0–9</b> 里选出你见过的数字。<br>选错会扣分，不确定的可以空着。</div>' +
+      '<div class="digit-pad" id="digitPad"></div>' +
+      '<div class="digit-recall-foot">' +
+        '<span class="digit-select" id="digitSel">已选 0 个</span>' +
+        '<button class="btn-solid" id="digitSubmit" type="button">提交答案</button>' +
+      '</div>' +
+    '</div>';
+
+  const pad = $("#digitPad");
+  [1,2,3,4,5,6,7,8,9,0].forEach(d => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "digit-key";
+    b.dataset.d = d;
+    b.textContent = d;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => toggleDigit(d));
+    pad.appendChild(b);
+  });
+  $("#digitSubmit").addEventListener("click", submitDigits);
+  SFX.tick();
+}
+
+function toggleDigit(d){
+  const r = S.round;
+  if (!r || r.phase !== "recall" || r.locked) return;
+  const at = r.picked.indexOf(d);
+  if (at > -1) r.picked.splice(at, 1);
+  else r.picked.push(d);
+  $$("#digitPad .digit-key").forEach(b => {
+    b.setAttribute("aria-pressed", String(r.picked.indexOf(Number(b.dataset.d)) > -1));
+  });
+  $("#digitSel").textContent = "已选 " + r.picked.length + " 个";
+  SFX.tick();
+}
+
+function submitDigits(){
+  const r = S.round;
+  if (!r || r.phase !== "recall" || r.locked) return;
+  r.locked = true;
+
+  const hits = r.picked.filter(d => r.targets.indexOf(d) > -1).length;
+  const wrong = r.picked.length - hits;
+  r.hits = hits;
+  r.errors = wrong;
+  r.logs.push({ ok: hits === r.targets.length && wrong === 0, hits: hits, wrong: wrong, total: r.targets.length, speed: 0, rev: false });
+
+  $$("#digitPad .digit-key").forEach(b => {
+    b.disabled = true;
+    const d = Number(b.dataset.d);
+    const isTarget = r.targets.indexOf(d) > -1;
+    const isPicked = r.picked.indexOf(d) > -1;
+    if (isTarget) b.classList.add("right");
+    else if (isPicked) b.classList.add("wrong");
+    if (isPicked) b.setAttribute("aria-pressed", "true");
+  });
+  const btn = $("#digitSubmit");
+  if (btn) btn.disabled = true;
+  $("#digitSel").textContent = "命中 " + hits + " / " + r.targets.length + (wrong ? " · 误选 " + wrong : "");
+
+  if (hits === r.targets.length && wrong === 0){
+    SFX.finish();
+    toast("全中 · " + r.targets.length + " 个数字都记住了");
+  } else {
+    SFX.wrong();
+    toast("命中 " + hits + " / " + r.targets.length + " 个" + (wrong ? "，误选 " + wrong + " 个" : ""));
+  }
+  roundLater(r.seq, 1000, finishRound);
+}
+
+/* ==================================================================
+   十点二、科目五：视觉追踪（MOT）
+   ================================================================== */
+
+const TRACK_R = 430;
+const TRACK_C = 500;
+
+function buildBalls(n, speed){
+  const br = n >= 12 ? 44 : n >= 10 ? 48 : 52;
+  const rings = n <= 6 ? [0.62] : [0.38, 0.74];
+  const per = Math.ceil(n / rings.length);
+  const out = [];
+  for (let i = 0; i < n; i++){
+    const ringIdx = Math.min(rings.length - 1, Math.floor(i / per));
+    const ringR = TRACK_R * rings[ringIdx];
+    const inRing = i - ringIdx * per;
+    const cnt = Math.min(per, n - ringIdx * per);
+    const angle = inRing * (Math.PI * 2 / cnt) + (Math.random() - 0.5) * 0.16 + ringIdx * 0.35;
+    const x = TRACK_C + Math.cos(angle) * ringR;
+    const y = TRACK_C + Math.sin(angle) * ringR;
+    const a = Math.random() * Math.PI * 2;
+    out.push({
+      idx:i, x:x, y:y, r:br,
+      vx:Math.cos(a) * speed, vy:Math.sin(a) * speed,
+      turn:0.5 + Math.random() * 0.9
+    });
+  }
+  return out;
+}
+
+function setupTrack(){
+  const r = S.round;
+  const cfg = r.cfg;
+  r.balls = buildBalls(cfg.n, cfg.speed);
+  r.targets = shuffle(Array.from({ length:cfg.n }, (_, i) => i)).slice(0, cfg.k);
+  r.numOf = [];
+  r.picked = [];
+  r.trackLocked = false;
+  r.phase = "highlight";
+  r.gameT = 0;
+  r.lastNow = 0;
+
+  $("#playProg").textContent = "目标 " + cfg.k + " 个";
+  $("#prompt").className = "prompt";
+  $("#prompt").innerHTML = "盯住这 <b>" + cfg.k + "</b> 个亮起来的球";
+  $("#timerFill").style.width = "100%";
+  $("#timerFill").classList.remove("low");
+
+  $("#stage").innerHTML =
+    '<div class="track-wrap" id="trackWrap">' +
+      '<canvas id="trackCv" role="img" aria-label="视觉追踪球场"></canvas>' +
+    '</div>' +
+    '<div class="track-pad" id="trackPad" hidden></div>' +
+    '<div class="track-actions" id="trackActions" hidden>' +
+      '<button class="btn-solid" id="trackSubmit" type="button" disabled>提交答案</button>' +
+    '</div>';
+
+  const cv = $("#trackCv");
+  cv.addEventListener("pointerdown", onTrackPointer);
+  renderTrack();
+}
+
+function stepBalls(dt){
+  const r = S.round;
+  const sec = dt / 1000;
+
+  r.balls.forEach(b => {
+    b.turn -= sec;
+    if (b.turn <= 0){
+      const a = Math.atan2(b.vy, b.vx) + (Math.random() - 0.5) * 0.7;
+      const sp = Math.hypot(b.vx, b.vy) || r.cfg.speed;
+      b.vx = Math.cos(a) * sp;
+      b.vy = Math.sin(a) * sp;
+      b.turn = 0.7 + Math.random() * 1.1;
+    }
+    b.x += b.vx * sec;
+    b.y += b.vy * sec;
+  });
+
+  // 圆形边界反弹
+  r.balls.forEach(b => {
+    const dx = b.x - TRACK_C, dy = b.y - TRACK_C;
+    const d = Math.hypot(dx, dy);
+    const max = TRACK_R - b.r;
+    if (d > max && d > 0.0001){
+      const nx = dx / d, ny = dy / d;
+      b.x = TRACK_C + nx * max;
+      b.y = TRACK_C + ny * max;
+      const dot = b.vx * nx + b.vy * ny;
+      if (dot > 0){
+        b.vx -= 2 * dot * nx;
+        b.vy -= 2 * dot * ny;
+      }
+    }
+  });
+
+  // 等质量弹性碰撞：交换法向速度，制造交叉换位
+  for (let i = 0; i < r.balls.length; i++){
+    for (let j = i + 1; j < r.balls.length; j++){
+      const a = r.balls[i], b = r.balls[j];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.hypot(dx, dy);
+      const min = a.r + b.r;
+      if (d < min && d > 0.0001){
+        const nx = dx / d, ny = dy / d;
+        const overlap = (min - d) * 0.5;
+        a.x -= nx * overlap; a.y -= ny * overlap;
+        b.x += nx * overlap; b.y += ny * overlap;
+        const va = a.vx * nx + a.vy * ny;
+        const vb = b.vx * nx + b.vy * ny;
+        if (va - vb > 0){
+          const diff = va - vb;
+          a.vx -= diff * nx; a.vy -= diff * ny;
+          b.vx += diff * nx; b.vy += diff * ny;
+        }
+      }
+    }
+  }
+}
+
+function updateTrack(now){
+  const r = S.round;
+  if (!r) return;
+  if (!r.lastNow) r.lastNow = now;
+  const dt = Math.min(60, Math.max(0, now - r.lastNow));
+  r.lastNow = now;
+  r.gameT += dt;
+
+  const HL = 2000;
+  const moveMs = r.cfg.sec * 1000;
+  const total = HL + moveMs;
+
+  if (r.phase === "highlight"){
+    // 从亮起到移动结束共用一条倒计时，避免「亮起倒到 0 又跳回 8 秒」
+    const left = Math.max(0, total - r.gameT);
+    $("#playTimer").textContent = fmtTime(left);
+    $("#timerFill").style.width = (100 * left / total) + "%";
+    $("#timerFill").classList.remove("low");
+    $("#playTimer").classList.remove("warn");
+    if (r.gameT >= HL){
+      r.phase = "move";
+      r.gameT = HL;
+      $("#prompt").className = "prompt";
+      $("#prompt").innerHTML = "亮光消失 · 盯住它们";
+    }
+  } else if (r.phase === "move"){
+    stepBalls(dt);
+    const left = Math.max(0, total - r.gameT);
+    $("#playTimer").textContent = fmtTime(left);
+    const ratio = clamp(left / total, 0, 1);
+    $("#timerFill").style.width = (ratio * 100) + "%";
+    $("#timerFill").classList.toggle("low", ratio < 0.2);
+    $("#playTimer").classList.toggle("warn", ratio < 0.2);
+    if (r.gameT >= total){ enterTrackAnswer(); }
+  } else {
+    renderTrack();
+    return;
+  }
+  renderTrack();
+}
+
+function onTrackPointer(e){
+  const r = S.round;
+  if (!r || r.id !== "track" || r.phase !== "answer" || r.trackLocked) return;
+  const cv = $("#trackCv");
+  if (!cv) return;
+  const rect = cv.getBoundingClientRect();
+  if (!rect.width) return;
+  const x = (e.clientX - rect.left) / rect.width * 1000;
+  const y = (e.clientY - rect.top) / rect.height * 1000;
+  let best = -1, bestD = 1e9;
+  r.balls.forEach((b, i) => {
+    const d = Math.hypot(x - b.x, y - b.y);
+    if (d < b.r * 1.45 && d < bestD){ bestD = d; best = i; }
+  });
+  if (best > -1) toggleTrackBall(best);
+}
+
+function toggleTrackBall(i){
+  const r = S.round;
+  if (!r || r.phase !== "answer" || r.trackLocked) return;
+  const at = r.picked.indexOf(i);
+  if (at > -1){
+    r.picked.splice(at, 1);
+  } else {
+    if (r.picked.length >= r.cfg.k){
+      SFX.wrong();
+      toast("最多选 " + r.cfg.k + " 个，先取消一个");
+      return;
+    }
+    r.picked.push(i);
+  }
+  SFX.tick();
+  updateTrackPad();
+  renderTrack();
+}
+
+function updateTrackPad(){
+  const r = S.round;
+  const pad = $("#trackPad");
+  if (!pad) return;
+  $$("#trackPad .track-num").forEach(b => {
+    const n = Number(b.dataset.n);
+    const ball = r.balls.find(x => r.numOf[x.idx] === n);
+    const on = ball && r.picked.indexOf(ball.idx) > -1;
+    b.setAttribute("aria-pressed", String(!!on));
+  });
+  const btn = $("#trackSubmit");
+  if (btn) btn.disabled = r.picked.length === 0 || r.trackLocked;
+  const prog = $("#playProg");
+  if (prog) prog.textContent = r.picked.length + " / " + r.cfg.k;
+}
+
+function enterTrackAnswer(){
+  const r = S.round;
+  if (!r || r.phase === "answer") return;
+  r.phase = "answer";
+  r.numOf = shuffle(Array.from({ length:r.cfg.n }, (_, i) => i + 1));  // numOf[球下标] = 编号
+  r.picked = [];
+  r.trackLocked = false;
+  r.end = performance.now();
+  r.balls.forEach(b => {
+    b.vx = 0; b.vy = 0;
+    // 最后一帧的碰撞可能把球挤出边界一点，停下时再夹一次，保证编号完整落在场地里
+    const dx = b.x - TRACK_C, dy = b.y - TRACK_C;
+    const d = Math.hypot(dx, dy);
+    const max = TRACK_R - b.r;
+    if (d > max && d > 0.0001){
+      b.x = TRACK_C + dx / d * max;
+      b.y = TRACK_C + dy / d * max;
+    }
+  });
+
+  $("#prompt").className = "prompt";
+  $("#prompt").innerHTML = "点出刚才亮过的 <b>" + r.cfg.k + "</b> 个球（看编号）";
+  $("#playTimer").textContent = "回忆";
+  $("#playTimer").classList.remove("warn");
+  $("#timerFill").style.width = "100%";
+  $("#timerFill").classList.remove("low");
+  $("#playProg").textContent = "0 / " + r.cfg.k;
+  $("#footHint").textContent = "点球或点下方编号 · 最多选 " + r.cfg.k + " 个";
+
+  const pad = $("#trackPad");
+  pad.hidden = false;
+  pad.innerHTML = "";
+  for (let n = 1; n <= r.cfg.n; n++){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "track-num";
+    b.dataset.n = n;
+    b.textContent = n;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      const ball = r.balls.find(x => r.numOf[x.idx] === n);
+      if (ball) toggleTrackBall(ball.idx);
+    });
+    pad.appendChild(b);
+  }
+
+  const actions = $("#trackActions");
+  actions.hidden = false;
+  const btn = $("#trackSubmit");
+  btn.disabled = true;
+  btn.onclick = submitTrack;
+  $("#trackWrap").classList.add("answering");
+  updateTrackPad();
+  renderTrack();
+  SFX.tick();
+}
+
+function submitTrack(){
+  const r = S.round;
+  if (!r || r.phase !== "answer" || r.trackLocked) return;
+  r.trackLocked = true;
+
+  const hits = r.picked.filter(i => r.targets.indexOf(i) > -1).length;
+  r.hits = hits;
+  r.errors = r.cfg.k - hits;
+  r.logs.push({ ok: hits === r.cfg.k, hits: hits, wrong: r.errors, total: r.cfg.k, speed: 0, rev: false });
+
+  const btn = $("#trackSubmit");
+  if (btn) btn.disabled = true;
+  $$("#trackPad .track-num").forEach(b => {
+    b.disabled = true;
+    const n = Number(b.dataset.n);
+    const ball = r.balls.find(x => r.numOf[x.idx] === n);
+    if (ball && r.targets.indexOf(ball.idx) > -1) b.classList.add("right");
+    else if (ball && r.picked.indexOf(ball.idx) > -1) b.classList.add("wrong");
+  });
+  $("#prompt").className = "prompt";
+  $("#prompt").innerHTML = "命中 <b>" + hits + " / " + r.cfg.k + "</b> 个目标球";
+  $("#playProg").textContent = hits + " / " + r.cfg.k;
+  renderTrack();
+
+  if (hits === r.cfg.k){
+    SFX.finish();
+    toast("全中 · " + r.cfg.k + " 个目标都追住了");
+  } else {
+    SFX.wrong();
+    toast("命中 " + hits + " / " + r.cfg.k + " 个");
+  }
+  roundLater(r.seq, 1100, finishRound);
+}
+
+function renderTrack(){
+  const r = S.round;
+  const cv = $("#trackCv");
+  if (!cv) return;
+  const wpx = cv.clientWidth || 400;
+  if (!wpx) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const px = Math.round(wpx * dpr);
+  if (cv.width !== px || cv.height !== px){
+    cv.width = px;
+    cv.height = px;
+  }
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const s = wpx / 1000;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, wpx, wpx);
+
+  // 场地圆
+  ctx.beginPath();
+  ctx.arc(500 * s, 500 * s, TRACK_R * s, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(10,16,32,.55)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(120,145,220,.18)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  const showNums = r.phase === "answer";
+  r.balls.forEach(b => {
+    const isTarget = r.targets.indexOf(b.idx) > -1;
+    const isPicked = r.picked.indexOf(b.idx) > -1;
+    const x = b.x * s, y = b.y * s, rad = b.r * s;
+
+    ctx.beginPath();
+    ctx.arc(x, y, rad, 0, Math.PI * 2);
+    if (r.phase === "highlight" && isTarget){
+      ctx.fillStyle = "rgba(221,255,82,.30)";
+      ctx.strokeStyle = "rgba(221,255,82,.95)";
+      ctx.shadowColor = "rgba(221,255,82,.8)";
+      ctx.shadowBlur = 18;
+    } else if (r.trackLocked){
+      if (isTarget){
+        ctx.fillStyle = "rgba(47,224,160,.22)";
+        ctx.strokeStyle = "rgba(47,224,160,.95)";
+      } else if (isPicked){
+        ctx.fillStyle = "rgba(255,94,122,.22)";
+        ctx.strokeStyle = "rgba(255,94,122,.95)";
+      } else {
+        ctx.fillStyle = "rgba(110,231,255,.13)";
+        ctx.strokeStyle = "rgba(110,231,255,.55)";
+      }
+      ctx.shadowBlur = 0;
+    } else {
+      ctx.fillStyle = isPicked ? "rgba(255,184,77,.26)" : "rgba(110,231,255,.13)";
+      ctx.strokeStyle = isPicked ? "rgba(255,184,77,.95)" : "rgba(110,231,255,.55)";
+      ctx.shadowBlur = 0;
+    }
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    if (showNums){
+      ctx.fillStyle = r.trackLocked && isTarget ? "#B9FFE2" : (isPicked ? "#FFE0B0" : "#EAF0FF");
+      ctx.font = "800 " + (rad * 0.95).toFixed(1) + "px ui-monospace,Consolas,monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(r.numOf[b.idx] || ""), x, y + rad * 0.04);
+    }
+
+    // 提交后：没被选中的目标用虚线圈出来，方便看清漏了谁
+    if (r.trackLocked && isTarget && !isPicked){
+      ctx.beginPath();
+      ctx.arc(x, y, rad + 3, 0, Math.PI * 2);
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(47,224,160,.8)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  });
 }
 
 /* ==================================================================
@@ -1728,28 +2449,53 @@ function scoreSchulte(r){
   return clamp(Math.round(100 * r.cfg.target / actual) - r.errors * 2, 0, 100);
 }
 
+function scoreDigits(r){
+  const total = Math.max(1, r.targets ? r.targets.length : 1);
+  const hits = r.hits || 0;
+  const wrong = r.errors || 0;
+  return clamp(Math.round(((hits - wrong) / total) * 100), 0, 100);
+}
+
+function scoreTrack(r){
+  const total = Math.max(1, r.cfg ? r.cfg.k : 1);
+  return clamp(Math.round(((r.hits || 0) / total) * 100), 0, 100);
+}
+
 function finishRound(){
   const r = S.round;
   if (!r || !r.running) return;
   r.running = false;
   if (!r.end) r.end = performance.now();
 
-  const score = r.id === "schulte" ? scoreSchulte(r) : scoreStroopLike(r);
+  const score = r.id === "schulte" ? scoreSchulte(r)
+    : r.id === "digits" ? scoreDigits(r)
+    : r.id === "track" ? scoreTrack(r)
+    : scoreStroopLike(r);
   const used = r.id === "schulte" ? (r.end - r.t0 + r.penalty) / 1000 : (r.end - r.t0) / 1000;
   const revTotal = r.logs.filter(l => l.rev).length;
   const revOk = r.logs.filter(l => l.rev && l.ok).length;
+  const count = r.id === "schulte" ? r.seq.length
+    : r.id === "digits" ? (r.targets ? r.targets.length : 0)
+    : r.id === "track" ? r.cfg.k
+    : r.logs.length;
 
   S.results.push({
     id:r.id, score:score, used:used, errors:r.errors,
-    revTotal:revTotal, revOk:revOk,
-    count: r.id === "schulte" ? r.seq.length : r.logs.length
+    revTotal:revTotal, revOk:revOk, hits:r.hits || 0,
+    total: r.id === "digits" ? (r.targets ? r.targets.length : 0) : (r.id === "track" ? r.cfg.k : count),
+    count: count
   });
 
   if (S.qi + 1 < S.queue.length){
     SFX.finish();
     toast(META[r.id].name + " 完成 · " + score + " 分");
     S.qi++;
-    setTimeout(beginRound, 460);
+    setTimeout(() => {
+      const cur = S.round;
+      if (!cur || cur.seq !== r.seq || cur.running) return;
+      if (S.paused){ S.pendingBegin = true; return; }
+      beginRound();
+    }, 460);
   } else {
     showResult();
   }
@@ -1775,10 +2521,10 @@ function showResult(){
   });
   if (P().history.length > 300) P().history = P().history.slice(-300);
 
-  // 解锁：只有「当前播放的档位 == 已解锁的最高档」时才推进下一档（防跳级）
+  // 解锁：必须打完整场五科、总分 ≥80、且没有一科低于 70；同时只能推进当前最高档（防跳级）
   let unlocked = 0;
   const prevUnlock = store.unlock;
-  if (total >= UNLOCK_THRESHOLD && S.level < 5 && store.unlock === S.level){
+  if (unlockEligible(S.results, S.mode) && S.level < 5 && store.unlock === S.level){
     store.unlock = S.level + 1;
     unlocked = store.unlock;
   }
@@ -1808,6 +2554,13 @@ function showResult(){
   else if (total >= 45){ grade="C"; label="还能救"; note="反应慢半拍不是笨，是干扰没压住。先从低一档练起，把手感找回来。"; }
   else { grade="D"; label="刚起步"; note="别急，注意力本来就是练出来的。降一档、不限时那种，先熟悉规则再来。"; }
   if (unlocked) note += " LV." + unlocked + " 已解锁 —— 下一档在等你。";
+  if (S.level < 5 && !unlocked){
+    if (!isFull) note += " 单项练习不解锁；解锁要打完整场五科。";
+    else if (store.unlock === S.level){
+      const weak = S.results.slice().sort((a, b) => a.score - b.score)[0];
+      note += " 解锁要 " + UNLOCK_RULE + "；这次最弱的是 " + META[weak.id].name + " " + weak.score + " 分。";
+    }
+  }
 
   $("#resGrade").innerHTML = "评级 <b>" + grade + "</b> · " + label + (isNewBest ? ' · 新纪录' : '');
   $("#resNote").textContent = note;
@@ -1821,6 +2574,8 @@ function showResult(){
     let meta2 = "";
     if (hit){
       if (id === "schulte") meta2 = hit.used.toFixed(1) + "s · 错" + hit.errors;
+      else if (id === "digits") meta2 = "命中 " + hit.hits + "/" + hit.total + " · 误选 " + hit.errors;
+      else if (id === "track") meta2 = "命中 " + hit.hits + "/" + hit.total + " · 漏 " + hit.errors;
       else meta2 = "错" + hit.errors + (hit.revTotal ? " · 反向 " + hit.revOk + "/" + hit.revTotal : "");
     }
     const row = document.createElement("div");
@@ -1883,11 +2638,19 @@ function renderTips(){
   const box = $("#tips");
   box.innerHTML = "";
   const lows = S.results.filter(x => x.score < 70).sort((a, b) => a.score - b.score);
-  if (!lows.length){ box.innerHTML = '<div class="tip"><span class="k">稳</span><span>三科都在 70 分以上。想继续往上，重点练「速度」而不是「正确率」——把每题的犹豫时间压掉。</span></div>'; return; }
+  if (!lows.length){
+    const txt = S.results.length >= ORDER.length
+      ? "五科都在 70 分以上。想继续往上，重点练「速度」而不是「正确率」——把每题的犹豫时间压掉。"
+      : "这一科在 70 分以上。想解锁下一档，要打完整场五科，而且每一科都 ≥70。";
+    box.innerHTML = '<div class="tip"><span class="k">稳</span><span>' + txt + '</span></div>';
+    return;
+  }
   const T = {
     stroop: "抑制控制偏弱：看到字就想念。练法：先慢半拍，眼睛只盯颜色，默念「红/蓝」再点。",
     schulte: "视觉搜索偏慢：眼睛跳得太碎。练法：先框住整块区域用余光扫，别一个格子一个格子找。",
-    radical: "视觉整合偏弱：认整体比认零件慢。练法：先扫一眼字的轮廓再拆部件，别盯着笔画数。"
+    radical: "视觉整合偏弱：认整体比认零件慢。练法：先扫一眼字的轮廓再拆部件，别盯着笔画数。",
+    digits: "持续注意漏捕：别跟着每个字母读。盯住中心、用余光分辨「是不是数字」，看到就默念一遍。",
+    track: "多目标追踪偏弱：别死盯一个球。把目标当成一个整体形状，用余光跟住相对位置，亮起时先记左右分布。"
   };
   lows.slice(0, 2).forEach(x => {
     const d = document.createElement("div");
@@ -1979,7 +2742,9 @@ function renderTrend(){
     { id:"total",   label:"总分" },
     { id:"stroop",  label:"色字干扰" },
     { id:"schulte", label:"舒尔特" },
-    { id:"radical", label:"拆字" }
+    { id:"radical", label:"拆字" },
+    { id:"digits",  label:"数字闪捕" },
+    { id:"track",   label:"视觉追踪" }
   ].map(t => '<button class="ttab" data-t="' + t.id + '" aria-pressed="' + (trendMode === t.id) + '">' + t.label + '</button>').join("");
   $$("#trendTabs .ttab").forEach(b => b.addEventListener("click", () => {
     trendMode = b.dataset.t;
@@ -2005,7 +2770,11 @@ function renderTrend(){
     return;
   }
 
-  const color = trendMode === "schulte" ? "#DDFF52" : trendMode === "radical" ? "#FF86C8" : "#6EE7FF";
+  const color = trendMode === "schulte" ? "#DDFF52"
+    : trendMode === "radical" ? "#FF86C8"
+    : trendMode === "digits" ? "#FFB84D"
+    : trendMode === "track" ? "#2FE0A0"
+    : "#6EE7FF";
   const W = 560, H = 120, padX = 6, padY = 16;
   const stepX = (W - padX * 2) / (vals.length - 1);
   const yy = v => padY + (H - padY * 2) * (1 - v / 100);
@@ -2035,7 +2804,7 @@ function renderLevelProgress(){
         '<span class="n">LV.' + lv.id + ' ' + lv.name + '</span>' +
         '<span class="bar"><i data-w="' + sc + '"></i></span>' +
         '<span class="v">' + (locked ? "🔒" : sc) + '</span>' +
-        (locked ? '<span class="lock-txt">通关 LV.' + (lv.id - 1) + ' 60 分解锁</span>' : '') +
+        (locked ? '<span class="lock-txt">通关 LV.' + (lv.id - 1) + '：' + UNLOCK_SHORT + '</span>' : '') +
       '</div>';
   }).join("");
   requestAnimationFrame(() => { $$("#levelProgress .bar i").forEach(e => { e.style.width = e.dataset.w + "%"; }); });
@@ -2066,7 +2835,7 @@ function renderRecent(){
   host.innerHTML = list.map(h => {
     const d = new Date(h.ts);
     const ds = (d.getMonth() + 1) + "-" + d.getDate() + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
-    const sub = ["stroop","schulte","radical"]
+    const sub = ORDER
       .filter(k => h.scores && h.scores[k] != null)
       .map(k => META[k].name.slice(0, 2) + " " + h.scores[k])
       .join(" · ");
@@ -2348,12 +3117,17 @@ $("#growthPlay").addEventListener("click", () => startSession("full"));
 $("#growthProf").addEventListener("click", openProfiles);
 
 $("#againBtn").addEventListener("click", () => startSession(S.mode));
-$("#homeBtn").addEventListener("click", () => { cancelAnimationFrame(S.raf); S.round = null; showScreen("intro"); refreshAll(); });
+$("#homeBtn").addEventListener("click", () => {
+  cancelAnimationFrame(S.raf); clearInterval(S.briefTimer);
+  S.pendingBegin = false; S.round = null;
+  showScreen("intro"); refreshAll();
+});
 $("#quitBtn").addEventListener("click", () => {
   const r = S.round;
   if (r && r.running && !window.confirm("这一局还没算分，确定退出吗？")) return;
   cancelAnimationFrame(S.raf); clearInterval(S.briefTimer);
-  S.round = null; showScreen("intro"); refreshAll();
+  S.pendingBegin = false; S.round = null;
+  showScreen("intro"); refreshAll();
 });
 
 document.addEventListener("keydown", e => {
@@ -2362,11 +3136,30 @@ document.addEventListener("keydown", e => {
     if ($("#setModal").classList.contains("open")){ closeSettings(); return; }
     if ($("#screen-play").classList.contains("is-active")){ $("#quitBtn").click(); return; }
   }
-  const n = Number(e.key);
-  if (!n || n < 1 || n > 6) return;
   if (!$("#screen-play").classList.contains("is-active")) return;
   const r = S.round;
   if (!r) return;
+
+  // 数字闪捕：回忆阶段用数字键选择，Enter 提交
+  if (r.id === "digits" && r.phase === "recall" && !r.locked){
+    if (/^[0-9]$/.test(e.key)){ e.preventDefault(); toggleDigit(Number(e.key)); return; }
+    if (e.key === "Enter"){ e.preventDefault(); submitDigits(); return; }
+  }
+
+  // 视觉追踪：答题阶段 1–N 直接切球，Enter 提交
+  if (r.id === "track" && r.phase === "answer" && !r.trackLocked){
+    const tn = Number(e.key);
+    if (tn >= 1 && tn <= r.cfg.n){
+      e.preventDefault();
+      const ball = r.balls.find(x => r.numOf[x.idx] === tn);
+      if (ball) toggleTrackBall(ball.idx);
+      return;
+    }
+    if (e.key === "Enter"){ e.preventDefault(); submitTrack(); return; }
+  }
+
+  const n = Number(e.key);
+  if (!n || n < 1 || n > 6) return;
   if (r.id === "stroop"){
     const sw = $$("#swatches .swatch")[n - 1];
     if (sw){ e.preventDefault(); sw.click(); }
@@ -2378,16 +3171,35 @@ document.addEventListener("keydown", e => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  const r = S.round;
-  if (!r) return;
   if (document.hidden){
-    r.pausedAt = performance.now();
-    r.running = false;
-  } else if (r.pausedAt){
+    S.paused = true;
+    const r = S.round;
+    if (r && r.running){
+      r.pausedAt = performance.now();
+      r.running = false;
+    }
+    return;
+  }
+
+  S.paused = false;
+  const r = S.round;
+  if (r && r.pausedAt){
     const d = performance.now() - r.pausedAt;
     r.qStart += d; r.t0 += d; r.pausedAt = 0; r.running = true;
-    startClock();
+    r.lastNow = performance.now();
   }
+  // 暂停期间到点的动作，回到页面再执行（避免题被跳过 / 停在回忆页）
+  if (r && r.deferred && r.deferred.length){
+    const q = r.deferred.slice();
+    r.deferred.length = 0;
+    q.forEach(fn => { try{ fn(); }catch(e){} });
+  }
+  if (S.pendingBegin){
+    S.pendingBegin = false;
+    beginRound();
+    return;
+  }
+  if (r && r.running) startClock();
 });
 
 /* ==================================================================
@@ -2438,6 +3250,18 @@ renderLevels();
 renderModes();
 renderBest();
 renderGrowth();
+
+/* 验收钩子：只有 ?test=1 时暴露，正常玩家完全无感 */
+if (/[?&]test=1/.test(location.search)){
+  window.__FTL = {
+    get round(){ return S.round; },
+    get results(){ return S.results; },
+    get store(){ return store; },
+    unlockEligible: unlockEligible,
+    LEVELS: LEVELS,
+    ORDER: ORDER
+  };
+}
 
 })();
 </script>
