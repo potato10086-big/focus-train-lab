@@ -107,9 +107,14 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
 .lv-lock{font-size:13px;color:#7C89AC}
 .lv-name{margin-top:10px;font-size:17px;font-weight:800;letter-spacing:-.01em}
 .lv-tag{margin-top:4px;font-size:11.5px;color:var(--dimmer);line-height:1.45;min-height:2.9em}
+.lv-pilot{margin-top:7px;font-size:10.5px;color:#8FA0C8;display:flex;justify-content:space-between;gap:6px}
+.lv-pilot b{color:var(--cyan);font-size:11px;font-variant-numeric:tabular-nums}
+.level.locked .lv-pilot b{color:#7C89AC}
 .lv-spec{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(120,145,220,.18);
   font-size:11px;color:#8FA0C8;display:flex;justify-content:space-between;gap:6px}
 .lv-spec span{font-variant-numeric:tabular-nums}
+.level-note{margin-top:2px;font-size:11px;color:#8FA0C8;letter-spacing:.02em;line-height:1.5}
+.level-note b{color:var(--lime)}
 .scroll-hint{display:none;font-size:11.5px;color:var(--dimmer);text-align:center;margin-top:2px;letter-spacing:.08em}
 
 /* 科目 */
@@ -620,7 +625,7 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
           各练一种能力，选个难度开始。
         </p>
         <div class="hero-facts">
-          <span class="fact"><i></i>5 档难度</span>
+          <span class="fact"><i></i>6 档难度 · 含地狱</span>
           <span class="fact"><i></i>5 个科目 · 4 种变体</span>
           <span class="fact"><i></i>一局约 2–4 分钟</span>
           <span class="fact"><i></i>每人一个档案</span>
@@ -651,10 +656,11 @@ h1 .l2{display:block;font-family:"Songti SC","STSong","SimSun",Georgia,serif;fon
     <div class="sec">
       <div class="sec-head">
         <span class="num">01</span><h2>选择难度</h2>
-        <span class="hint">五档 · 整场 ≥80 分且每科 ≥70 才解锁下一档</span>
+        <span class="hint">六档 · L1–L4 达标 80/70；LV.5 达标 90/85 解锁地狱</span>
       </div>
       <div class="levels" id="levels" role="group" aria-label="难度选择"></div>
-      <div class="scroll-hint">← 左右滑动查看全部 5 档 →</div>
+      <div class="level-note">飞行员梯度：40% → 55% → 70% → 85% → 100%；LV.6 地狱 = 120% 王牌线</div>
+      <div class="scroll-hint">← 左右滑动查看全部 6 档 →</div>
     </div>
 
     <div class="sec">
@@ -871,36 +877,42 @@ const COLORS = [
 ];
 
 const LEVELS = [
-  { id:1, name:"新手", tag:"先熟悉节奏，不卡时间",
+  { id:1, name:"新手", tag:"先熟悉节奏，不卡时间", pilotPct:40,
     stroop:{ n:10, sec:0,    reverse:0,    colors:4 },
     schulte:{ n:3, hex:9,  target:6  },
     radical:{ n:8,  sec:0,   options:4, reverse:0 },
-    digits:{ sec:30, rate:1.5, count:4 },
-    track:{ n:8,  k:2, sec:6,  speed:80 } },
-  { id:2, name:"入门", tag:"开始上点压力，每题限时",
+    digits:{ sec:30, rate:3.0, count:6, burst:0.35 },
+    track:{ n:8,  k:2, sec:7,  speed:160, hl:1.8, cross:true } },
+  { id:2, name:"入门", tag:"开始上点压力，每题限时", pilotPct:55,
     stroop:{ n:10, sec:6,    reverse:0,    colors:4 },
     schulte:{ n:4, hex:12, target:11 },
     radical:{ n:8,  sec:8,   options:4, reverse:0 },
-    digits:{ sec:30, rate:1.7, count:4 },
-    track:{ n:9,  k:2, sec:7,  speed:95 } },
-  { id:3, name:"标准", tag:"日常大脑体检，加入反转题",
+    digits:{ sec:30, rate:3.6, count:6, burst:0.35 },
+    track:{ n:9,  k:3, sec:8,  speed:200, hl:1.6, cross:true } },
+  { id:3, name:"标准", tag:"日常大脑体检，加入反转题", pilotPct:70,
     stroop:{ n:12, sec:4.5,  reverse:0.3,  colors:5 },
     schulte:{ n:5, hex:16, target:22 },
     radical:{ n:10, sec:6,   options:5, reverse:0.2 },
-    digits:{ sec:30, rate:2.0, count:5 },
-    track:{ n:10, k:3, sec:8,  speed:110 } },
-  { id:4, name:"挑战", tag:"反应开始吃紧，六种颜色",
+    digits:{ sec:30, rate:4.2, count:7, burst:0.35 },
+    track:{ n:10, k:3, sec:9,  speed:220, hl:1.4, cross:true } },
+  { id:4, name:"挑战", tag:"反应开始吃紧，六种颜色", pilotPct:85,
     stroop:{ n:14, sec:3.2,  reverse:0.4,  colors:6 },
     schulte:{ n:6, hex:20, target:35 },
     radical:{ n:10, sec:4,   options:6, reverse:0.4 },
-    digits:{ sec:30, rate:2.4, count:5 },
-    track:{ n:11, k:3, sec:9,  speed:125 } },
-  { id:5, name:"大师", tag:"两秒出头一题，稳住就算赢",
+    digits:{ sec:30, rate:5.0, count:7, burst:0.35 },
+    track:{ n:11, k:4, sec:10, speed:240, hl:1.2, cross:true } },
+  { id:5, name:"大师", tag:"标准飞行员基线：五科 100%", pilotPct:100,
     stroop:{ n:16, sec:2.4,  reverse:0.5,  colors:6 },
     schulte:{ n:7, hex:25, target:52 },
     radical:{ n:12, sec:3,   options:6, reverse:0.5 },
-    digits:{ sec:30, rate:2.8, count:5 },
-    track:{ n:12, k:4, sec:10, speed:140 } }
+    digits:{ sec:30, rate:5.8, count:7, burst:0.35 },
+    track:{ n:12, k:4, sec:12, speed:260, hl:1.1, cross:true } },
+  { id:6, name:"地狱", tag:"王牌档：飞行员标准 120%", pilotPct:120,
+    stroop:{ n:20, sec:1.6,  reverse:0.6,  colors:6 },
+    schulte:{ n:8, hex:36, target:76 },
+    radical:{ n:16, sec:2.2, options:6, reverse:0.6 },
+    digits:{ sec:30, rate:6.4, count:8, burst:0.35 },
+    track:{ n:12, k:4, sec:14, speed:280, hl:0.8, cross:true } }
 ];
 
 const RADICALS = [
@@ -920,7 +932,32 @@ const RADICALS = [
   { parts:["木","木","木"], char:"森" },{ parts:["人","人","人"], char:"众" },
   { parts:["日","日","日"], char:"晶" },{ parts:["火","火","火"], char:"焱" },
   { parts:["口","口","口"], char:"品" },{ parts:["水","水","水"], char:"淼" },
-  { parts:["石","石","石"], char:"磊" },{ parts:["土","土","土"], char:"垚" }
+  { parts:["石","石","石"], char:"磊" },{ parts:["土","土","土"], char:"垚" },
+  { parts:["氵","工"], char:"江" },{ parts:["氵","可"], char:"河" },{ parts:["氵","胡"], char:"湖" },{ parts:["氵","每"], char:"海" },
+  { parts:["氵","羊"], char:"洋" },{ parts:["氵","先"], char:"洗" },{ parts:["氵","也"], char:"池" },{ parts:["氵","少"], char:"沙" },
+  { parts:["氵","目"], char:"泪" },{ parts:["氵","干"], char:"汗" },{ parts:["氵","吉"], char:"洁" },{ parts:["氵","舌"], char:"活" },
+  { parts:["氵","良"], char:"浪" },{ parts:["日","青"], char:"晴" },{ parts:["目","青"], char:"睛" },{ parts:["米","青"], char:"精" },
+  { parts:["青","争"], char:"静" },{ parts:["女","且"], char:"姐" },{ parts:["女","未"], char:"妹" },{ parts:["女","良"], char:"娘" },
+  { parts:["女","也"], char:"她" },{ parts:["女","古"], char:"姑" },{ parts:["女","生"], char:"姓" },{ parts:["女","乃"], char:"奶" },
+  { parts:["女","少"], char:"妙" },{ parts:["亻","门"], char:"们" },{ parts:["亻","尔"], char:"你" },{ parts:["亻","也"], char:"他" },
+  { parts:["亻","主"], char:"住" },{ parts:["亻","乍"], char:"作" },{ parts:["亻","本"], char:"体" },{ parts:["亻","呆"], char:"保" },
+  { parts:["亻","言"], char:"信" },{ parts:["亻","立"], char:"位" },{ parts:["亻","十"], char:"什" },{ parts:["亻","牛"], char:"件" },
+  { parts:["亻","分"], char:"份" },{ parts:["亻","匕"], char:"化" },{ parts:["亻","子"], char:"仔" },{ parts:["扌","丁"], char:"打" },
+  { parts:["扌","彐"], char:"扫" },{ parts:["扌","戈"], char:"找" },{ parts:["扌","巴"], char:"把" },{ parts:["扌","包"], char:"抱" },
+  { parts:["扌","立"], char:"拉" },{ parts:["扌","圭"], char:"挂" },{ parts:["扌","旨"], char:"指" },{ parts:["扌","是"], char:"提" },
+  { parts:["扌","白"], char:"拍" },{ parts:["扌","隹"], char:"推" },{ parts:["扌","斤"], char:"折" },{ parts:["扌","爪"], char:"抓" },
+  { parts:["扌","兆"], char:"挑" },{ parts:["扌","奂"], char:"换" },{ parts:["扌","旦"], char:"担" },{ parts:["扌","非"], char:"排" },
+  { parts:["扌","寺"], char:"持" },{ parts:["扌","合"], char:"拾" },{ parts:["木","公"], char:"松" },{ parts:["木","白"], char:"柏" },
+  { parts:["木","兆"], char:"桃" },{ parts:["木","每"], char:"梅" },{ parts:["木","寸"], char:"村" },{ parts:["木","才"], char:"材" },
+  { parts:["木","交"], char:"校" },{ parts:["木","羊"], char:"样" },{ parts:["木","艮"], char:"根" },{ parts:["木","支"], char:"枝" },
+  { parts:["木","反"], char:"板" },{ parts:["木","不"], char:"杯" },{ parts:["木","主"], char:"柱" },{ parts:["木","对"], char:"树" },
+  { parts:["木","乔"], char:"桥" },{ parts:["木","各"], char:"格" },{ parts:["木","娄"], char:"楼" },{ parts:["火","丁"], char:"灯" },
+  { parts:["火","尧"], char:"烧" },{ parts:["火","少"], char:"炒" },{ parts:["火","考"], char:"烤" },{ parts:["火","因"], char:"烟" },
+  { parts:["火","山"], char:"灿" },{ parts:["火","兰"], char:"烂" },{ parts:["火","包"], char:"炮" },{ parts:["火","页"], char:"烦" },
+  { parts:["火","户"], char:"炉" },{ parts:["火","乍"], char:"炸" },{ parts:["火","虫"], char:"烛" },{ parts:["土","也"], char:"地" },
+  { parts:["土","夬"], char:"块" },{ parts:["土","不"], char:"坏" },{ parts:["土","成"], char:"城" },{ parts:["土","荅"], char:"塔" },
+  { parts:["土","啬"], char:"墙" },{ parts:["土","真"], char:"填" },{ parts:["土","平"], char:"坪" },{ parts:["土","唐"], char:"塘" },
+  { parts:["土","竟"], char:"境" },{ parts:["口","乞"], char:"吃" },{ parts:["口","曷"], char:"喝" },{ parts:["口","丩"], char:"叫" }
 ];
 
 const META = {
@@ -945,14 +982,31 @@ const ORDER = ["stroop","schulte","radical","digits","track"];
 const VARIANTS = [
   { id:"asc",     label:"数字正序：1 → N 顺序点",              short:"1→N" },
   { id:"desc",    label:"数字倒序：N → 1 倒着点",              short:"N→1" },
-  { id:"letters", label:"字母顺序：A → Z",                     short:"A→Z" },
+  { id:"letters", label:"字母/字符顺序：A → Z → a → z → 0 → 9", short:"A→Z" },
   { id:"hex",     label:"六边形不规则：没有网格线，靠轮廓定位", short:"⬡ 六边形" }
 ];
 const STORE_KEY = "focus-train-lab-v1";
 const UNLOCK_TOTAL = 80;
 const UNLOCK_SUBJECT = 70;
+const UNLOCK_TOTAL_BOSS = 90;
+const UNLOCK_SUBJECT_BOSS = 85;
 const UNLOCK_RULE = "整场 ≥" + UNLOCK_TOTAL + " 分且每科 ≥" + UNLOCK_SUBJECT + " 分";
 const UNLOCK_SHORT = "整场 ≥" + UNLOCK_TOTAL + " · 每科 ≥" + UNLOCK_SUBJECT;
+const UNLOCK_RULE_BOSS = "整场 ≥" + UNLOCK_TOTAL_BOSS + " 分且每科 ≥" + UNLOCK_SUBJECT_BOSS + " 分";
+const UNLOCK_SHORT_BOSS = "整场 ≥" + UNLOCK_TOTAL_BOSS + " · 每科 ≥" + UNLOCK_SUBJECT_BOSS;
+
+/* 打完 LV.5 解锁 LV.6「地狱」要按王牌线；其余档按常规线 */
+function gateForLevel(level){
+  const boss = level >= 5;
+  return {
+    boss: boss,
+    total: boss ? UNLOCK_TOTAL_BOSS : UNLOCK_TOTAL,
+    subject: boss ? UNLOCK_SUBJECT_BOSS : UNLOCK_SUBJECT,
+    text: boss ? UNLOCK_RULE_BOSS : UNLOCK_RULE,
+    short: boss ? UNLOCK_SHORT_BOSS : UNLOCK_SHORT,
+    shortCard: boss ? "≥90/85" : "≥80/70"
+  };
+}
 
 /* ==================================================================
    二、小工具
@@ -972,11 +1026,12 @@ function levelItems(lv){
 }
 
 /* 解锁判定：必须整场、五科都参加、总分 ≥80、且没有一科低于 70 */
-function unlockEligible(results, mode){
+function unlockEligible(results, mode, level){
   if (mode !== "full" || !Array.isArray(results) || results.length !== ORDER.length) return false;
-  if (!results.every(x => x && typeof x.score === "number" && x.score >= UNLOCK_SUBJECT)) return false;
+  const gate = gateForLevel(level || 1);
+  if (!results.every(x => x && typeof x.score === "number" && x.score >= gate.subject)) return false;
   const total = results.reduce((a, b) => a + b.score, 0) / results.length;
-  return total >= UNLOCK_TOTAL;
+  return total >= gate.total;
 }
 
 function toast(msg){
@@ -1070,7 +1125,7 @@ function loadStore(){
       player: typeof o.player === "string" && o.player ? o.player : d.player,
       sound: o.sound !== false,
       colorAid: o.colorAid === true,
-      unlock: clamp(Number(o.unlock) || 1, 1, 5),
+      unlock: clamp(Number(o.unlock) || 1, 1, LEVELS.length),
       variant: VARIANTS.some(v => v.id === o.variant) ? o.variant : "asc",
       profiles: {}
     };
@@ -1147,6 +1202,7 @@ function renderLevels(){
   box.innerHTML = "";
   LEVELS.forEach(lv => {
     const locked = !isUnlocked(lv.id);
+    const gate = gateForLevel(lv.id - 1);
     const b = document.createElement("button");
     b.type = "button";
     b.className = "level" + (locked ? " locked" : "");
@@ -1154,19 +1210,20 @@ function renderLevels(){
     b.dataset.level = lv.id;
     if (locked){
       b.setAttribute("aria-disabled", "true");
-      b.setAttribute("title", "通关 LV." + (lv.id - 1) + "（" + UNLOCK_SHORT + "）解锁");
+      b.setAttribute("title", "通关 LV." + (lv.id - 1) + "（" + gate.short + "）解锁");
     }
     const bars = [];
-    for (let i = 1; i <= 5; i++) bars.push('<i class="' + (i <= lv.id ? "on" : "") + '"></i>');
+    for (let i = 1; i <= LEVELS.length; i++) bars.push('<i class="' + (i <= lv.id ? "on" : "") + '"></i>');
     b.innerHTML =
       '<div class="lv-top"><span class="lv-idx">LV.' + lv.id + '</span>' +
         (locked ? '<span class="lv-lock">🔒</span>' : '<span class="lv-bars" aria-hidden="true">' + bars.join("") + '</span>') +
       '</div>' +
       '<div class="lv-name">' + lv.name + '</div>' +
-      '<div class="lv-tag">' + (locked ? "🔒 " + UNLOCK_SHORT + " 解锁" : lv.tag) + '</div>' +
+      '<div class="lv-tag">' + (locked ? "🔒 " + gate.shortCard + " 解锁" : lv.tag) + '</div>' +
+      '<div class="lv-pilot">飞行员标准 <b>' + lv.pilotPct + '%</b></div>' +
       '<div class="lv-spec"><span>5 科</span><span>约 ' + levelItems(lv) + ' 题</span></div>';
     b.addEventListener("click", () => {
-      if (locked){ SFX.wrong(); toast("先通关 LV." + (lv.id - 1) + "（" + UNLOCK_RULE + "）才能解锁"); return; }
+      if (locked){ SFX.wrong(); toast("先通关 LV." + (lv.id - 1) + "（" + gate.text + "）才能解锁"); return; }
       S.level = lv.id;
       SFX.tick();
       $$(".level").forEach(x => x.setAttribute("aria-pressed", String(Number(x.dataset.level) === S.level)));
@@ -1198,12 +1255,15 @@ function renderModes(){
     if (id === "schulte"){
       const v = S.variant;
       if (v === "hex") meta = lv.schulte.hex + " 个 · 目标 " + lv.schulte.target + "s";
-      else if (v === "letters") meta = "A–" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[lv.schulte.n * lv.schulte.n - 1] + " · 目标 " + lv.schulte.target + "s";
+      else if (v === "letters"){
+        const sl = makeSequence(lv.schulte.n * lv.schulte.n, "letters");
+        meta = (sl.length > 26 ? sl.length + " 个字符" : sl[0] + "–" + sl[sl.length - 1]) + " · 目标 " + lv.schulte.target + "s";
+      }
       else meta = lv.schulte.n + "×" + lv.schulte.n + " · 目标 " + lv.schulte.target + "s";
     }
-    if (id === "radical") meta = lv.radical.n + " 题 · " + (lv.radical.sec ? lv.radical.sec + "s/题" : "不限时");
-    if (id === "digits")  meta = lv.digits.sec + " 秒 · 闪过 " + lv.digits.count + " 个数字";
-    if (id === "track")   meta = lv.track.n + " 个球 · 追踪 " + lv.track.k + " 个 · " + lv.track.sec + "s";
+    if (id === "radical") meta = lv.radical.n + " 题 · " + (lv.radical.sec ? lv.radical.sec + "s/题" : "不限时") + " · 字库 " + RADICALS.length;
+    if (id === "digits")  meta = lv.digits.sec + " 秒 · 闪过 " + lv.digits.count + " 个数字" + (lv.digits.burst ? " · 35% 连闪" : "");
+    if (id === "track")   meta = lv.track.n + " 个球 · 追踪 " + lv.track.k + " 个 · " + lv.track.sec + "s" + (lv.track.cross ? " · 交叉" : "");
 
     const variantRow = id === "schulte"
       ? '<div class="variant-label">玩法<span>点一下切换</span></div>' +
@@ -1296,7 +1356,8 @@ function beginRound(){
       rules.push("从 <b>" + total + "</b> 开始<b>倒着点</b>到 <b>1</b>。");
       rules.push("点错 <b>+1.5 秒</b>罚时，参考目标 <b>" + lv.schulte.target + " 秒</b>。");
     } else if (v === "letters"){
-      rules.push("按 <b>A → " + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[total - 1] + "</b> 的字母顺序点完。");
+      const sl = makeSequence(total, "letters");
+      rules.push("按 <b>" + sl[0] + " → " + sl[sl.length - 1] + "</b> 的顺序点完。");
       rules.push("点错 <b>+1.5 秒</b>罚时，参考目标 <b>" + lv.schulte.target + " 秒</b>。");
     } else {
       rules.push("从 <b>1</b> 开始按顺序点到 <b>" + total + "</b>。");
@@ -1311,11 +1372,15 @@ function beginRound(){
   if (id === "digits"){
     rules.push("屏幕中央会连续闪过<b>英文字母</b>，字母流里偶尔混进一个<b>数字</b>。");
     rules.push("看到数字就在心里记一下，<b>" + lv.digits.sec + " 秒</b>后从 0–9 里选出你见过的。");
+    if (lv.digits.burst) rules.push("每两个数字的间隔有 <b>35% 概率</b>缩短到只隔 <b>0–2 个字母</b>；不是每局一定出现，而且会分布在全段。");
     rules.push("本局数字<b>不会重复</b>；选错会扣分，不确定的别乱选。");
   }
   if (id === "track"){
-    rules.push("开始时有 <b>" + lv.track.k + " 个球会亮起</b>，先记住它们的位置。");
-    rules.push("亮光消失后，<b>" + lv.track.n + " 个球</b>一起移动 <b>" + lv.track.sec + " 秒</b>，途中长得完全一样。");
+    rules.push("开始时有 <b>" + lv.track.k + " 个球会亮起</b>（约 " + lv.track.hl + " 秒），先记住它们的位置。");
+    rules.push("亮光消失后，<b>" + lv.track.n + " 个球</b>一起移动 <b>" + lv.track.sec + " 秒</b>，速度会越来越快。");
+    rules.push(lv.track.cross
+      ? "球会<b>互相穿过、不弹开</b>——别靠碰撞判断，盯住整体位置和相对关系。"
+      : "球会互相弹开，可以用碰撞后的位置当线索。");
     rules.push("停下来后每颗球会显示编号，点出刚才亮过的那 <b>" + lv.track.k + " 个</b>。");
     rules.push("最多只能选 <b>" + lv.track.k + " 个</b>，选错会占掉名额。");
   }
@@ -1563,7 +1628,11 @@ function answerStroop(btn, color, answerName){
 
 function makeSequence(n, variant){
   if (variant === "desc") return Array.from({ length:n }, (_, i) => n - i);
-  if (variant === "letters") return "ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, n).split("");
+  if (variant === "letters"){
+    // 8×8 需要 64 个符号：A–Z + a–z + 0–9 + 两个补位符号
+    const seq = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@".slice(0, n).split("");
+    return seq;
+  }
   return Array.from({ length:n }, (_, i) => i + 1);
 }
 
@@ -1588,7 +1657,8 @@ function setupSchulte(){
 
   const grid = $("#grid");
   const cellSize = n <= 4 ? "clamp(15px,3.4vw,26px)" : n === 5 ? "clamp(12px,2.8vw,22px)" :
-                   n === 6 ? "clamp(10px,2.4vw,19px)" : "clamp(9px,2.1vw,16px)";
+                   n === 6 ? "clamp(10px,2.4vw,19px)" : n === 7 ? "clamp(8px,1.9vw,15px)" :
+                   "clamp(7px,1.7vw,13px)";
 
   shuffle(seq).forEach(val => {
     const b = document.createElement("button");
@@ -1779,12 +1849,12 @@ function makeDistractors(answer, k, level){
 function setupRadical(){
   const r = S.round;
   r.items = [];
-  const pool = RADICALS.slice();
-  for (let i = 0; i < r.cfg.n; i++){
-    const item = rand(pool);
+  // 一局内不重复抽字：146 个字库里抽 n 个，玩起来才不会觉得「老是这几张脸」
+  const picks = shuffle(RADICALS).slice(0, Math.min(r.cfg.n, RADICALS.length));
+  picks.forEach((item, i) => {
     const rev = i > 0 && Math.random() < r.cfg.reverse;
     r.items.push({ item: item, rev: rev });
-  }
+  });
   renderRadical();
 }
 
@@ -1857,25 +1927,38 @@ function answerRadical(btn, ok){
 
 const DIGIT_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";   // 去掉 I / O，字母本身不参与判分，只是干扰流
 
-/* 把 count 个数字分散到 slots 个位置里，保证彼此至少隔 minGap 格 */
-function pickDigitSlots(slots, count, minGap){
-  const margin = 3;
-  const usable = Math.max(count, slots - margin * 2);
-  for (let attempt = 0; attempt < 80; attempt++){
-    const pos = [];
-    for (let i = 0; i < count; i++){
-      const a = margin + Math.floor(usable * i / count);
-      const b = margin + Math.floor(usable * (i + 1) / count) - 1;
-      pos.push(a + Math.floor(Math.random() * Math.max(1, b - a + 1)));
-    }
-    pos.sort((x, y) => x - y);
-    let ok = true;
-    for (let i = 0; i < pos.length; i++){
-      if (i && pos[i] - pos[i - 1] < minGap){ ok = false; break; }
-    }
-    if (ok) return pos;
+/* 排数字出现位置：整段 30 秒都要有数字。
+   做法：先把 count 颗数字的间隔撑满全程，再让随机间隔按 burst 概率缩到 1–3 格；
+   短间隔省下的时间由其他长间隔吸收，所以最后一颗数字始终落在临近结束处。 */
+function planDigitSlots(slots, count, minGap, margin, burstPct){
+  margin = Math.max(3, margin || 3);
+  count = Math.max(1, Math.floor(count || 1));
+  if (count <= 1) return [Math.max(margin, slots - margin)];
+  const span = Math.max(count, slots - margin * 2);
+  const gapCount = count - 1;
+  const gaps = new Array(gapCount).fill(0);
+
+  // 每个间隔都有 35% 概率变短——位置随机，不集中在开头
+  for (let i = 0; i < gapCount; i++){
+    if (Math.random() < (burstPct || 0)) gaps[i] = 1 + Math.floor(Math.random() * 3);
   }
-  return Array.from({ length:count }, (_, i) => margin + Math.round(usable * (i + 0.5) / count));
+  // 至少要有一个长间隔吸收总时长；全是短时随机留一个长
+  let longIdx = gaps.map((g, i) => g === 0 ? i : -1).filter(i => i >= 0);
+  if (!longIdx.length){
+    const k = Math.floor(Math.random() * gapCount);
+    gaps[k] = 0;
+    longIdx = [k];
+  }
+  const shortSum = gaps.reduce((a, b) => a + b, 0);
+  const remaining = Math.max(longIdx.length, span - shortSum);
+  const base = Math.floor(remaining / longIdx.length);
+  let extra = remaining - base * longIdx.length;
+  longIdx.forEach(idx => { gaps[idx] = base + (extra-- > 0 ? 1 : 0); });
+
+  const pos = [margin];
+  let t = margin;
+  gaps.forEach(g => { t += Math.max(1, g); pos.push(t); });
+  return pos;
 }
 
 function setupDigits(){
@@ -1883,16 +1966,18 @@ function setupDigits(){
   const cfg = r.cfg;
   const slotMs = 1000 / cfg.rate;
   const slots = Math.round(cfg.sec * 1000 / slotMs);
-  const minGap = Math.max(3, Math.round(cfg.rate * 2.4));
-  const pos = pickDigitSlots(slots, cfg.count, minGap);
+  const minGap = Math.max(3, Math.ceil(cfg.rate * 2.4));
+  const burst = Math.max(0, Math.min(1, cfg.burst || 0));
+  const pos = planDigitSlots(slots, cfg.count, minGap, Math.round(cfg.rate * 1.2), burst);
   const targetPool = shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0, cfg.count);
 
   const items = [];
   let lastLetter = "";
+  let di = 0;
   for (let i = 0; i < slots; i++){
     const at = pos.indexOf(i);
     if (at > -1){
-      items.push({ ch:String(targetPool[at]), digit:true });
+      items.push({ ch:String(targetPool[di++]), digit:true });
       lastLetter = "";
     } else {
       let ch = DIGIT_LETTERS[Math.floor(Math.random() * DIGIT_LETTERS.length)];
@@ -1907,6 +1992,9 @@ function setupDigits(){
 
   r.items = items;
   r.targets = targetPool.slice();
+  r.burst = burst;
+  r.digitPositions = pos;
+  r.burstGaps = pos.slice(1).filter((p, i) => p - pos[i] < minGap).length;
   r.picked = [];
   r.phase = "stream";
   r.qi = 0;
@@ -1915,13 +2003,15 @@ function setupDigits(){
 
   $("#playProg").textContent = "注视中";
   $("#prompt").className = "prompt";
-  $("#prompt").innerHTML = "盯住中央 · 字母里会闪过 <b>数字</b>";
+  $("#prompt").innerHTML = burst
+    ? "盯住中央 · 数字间隔会突然<b>缩短</b>"
+    : "盯住中央 · 字母里会闪过 <b>数字</b>";
   $("#timerFill").style.width = "100%";
   $("#timerFill").classList.remove("low");
   $("#stage").innerHTML =
     '<div class="digit-stage">' +
       '<div class="digit-frame"><span class="digit-char" id="digitChar"></span></div>' +
-      '<div class="digit-hint">30 秒 · 看到数字就在心里记一下</div>' +
+      '<div class="digit-hint">30 秒 · ' + (burst ? "数字可能连着闪" : "看到数字就在心里记一下") + '</div>' +
     '</div>';
 }
 
@@ -1950,9 +2040,10 @@ function updateDigits(now){
   if (!chEl) return;
   if (!item){ chEl.classList.add("hide"); return; }
 
-  const local = (r.gameT - idx * slotMs) / slotMs;
-  // 字母亮 96% 的格长；数字只亮 42%，更像「闪一下」
-  const visible = item.digit ? local < 0.42 : local < 0.96;
+  const elapsed = r.gameT - idx * slotMs;
+  // 字母亮 96% 的格长；数字固定最多亮 120ms，速度越快就越像「一闪而过」
+  const digitVis = Math.min(slotMs * 0.72, 120);
+  const visible = item.digit ? elapsed < digitVis : elapsed < slotMs * 0.96;
   if (chEl.textContent !== item.ch) chEl.textContent = item.ch;
   chEl.classList.toggle("hide", !visible);
 }
@@ -2116,11 +2207,25 @@ function stepBalls(dt){
   r.balls.forEach(b => {
     b.turn -= sec;
     if (b.turn <= 0){
-      const a = Math.atan2(b.vy, b.vx) + (Math.random() - 0.5) * 0.7;
+      let a = Math.atan2(b.vy, b.vx) + (Math.random() - 0.5) * 0.7;
+      // 可穿球模式：偶尔朝另一颗球切过去制造交叉；但靠太近时先散开，避免全挤成一坨
+      if (r.cfg.cross){
+        let nearest = null, nd = 1e9;
+        r.balls.forEach(o => {
+          if (o === b) return;
+          const d = Math.hypot(o.x - b.x, o.y - b.y);
+          if (d < nd){ nd = d; nearest = o; }
+        });
+        if (nearest && nd < b.r * 2.8){
+          a = Math.atan2(b.y - nearest.y, b.x - nearest.x);
+        } else if (nearest && Math.random() < 0.12){
+          a = Math.atan2(nearest.y - b.y, nearest.x - b.x);
+        }
+      }
       const sp = Math.hypot(b.vx, b.vy) || r.cfg.speed;
       b.vx = Math.cos(a) * sp;
       b.vy = Math.sin(a) * sp;
-      b.turn = 0.7 + Math.random() * 1.1;
+      b.turn = 0.55 + Math.random() * 0.85;
     }
     b.x += b.vx * sec;
     b.y += b.vy * sec;
@@ -2143,27 +2248,59 @@ function stepBalls(dt){
     }
   });
 
-  // 等质量弹性碰撞：交换法向速度，制造交叉换位
-  for (let i = 0; i < r.balls.length; i++){
-    for (let j = i + 1; j < r.balls.length; j++){
-      const a = r.balls[i], b = r.balls[j];
-      const dx = b.x - a.x, dy = b.y - a.y;
-      const d = Math.hypot(dx, dy);
-      const min = a.r + b.r;
-      if (d < min && d > 0.0001){
-        const nx = dx / d, ny = dy / d;
-        const overlap = (min - d) * 0.5;
-        a.x -= nx * overlap; a.y -= ny * overlap;
-        b.x += nx * overlap; b.y += ny * overlap;
-        const va = a.vx * nx + a.vy * ny;
-        const vb = b.vx * nx + b.vy * ny;
-        if (va - vb > 0){
-          const diff = va - vb;
-          a.vx -= diff * nx; a.vy -= diff * ny;
-          b.vx += diff * nx; b.vy += diff * ny;
+  // 新手档保留弹性碰撞；入门以上改成「可穿球」——不弹开、直接交叉穿过去
+  if (!r.cfg.cross){
+    for (let i = 0; i < r.balls.length; i++){
+      for (let j = i + 1; j < r.balls.length; j++){
+        const a = r.balls[i], b = r.balls[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy);
+        const min = a.r + b.r;
+        if (d < min && d > 0.0001){
+          const nx = dx / d, ny = dy / d;
+          const overlap = (min - d) * 0.5;
+          a.x -= nx * overlap; a.y -= ny * overlap;
+          b.x += nx * overlap; b.y += ny * overlap;
+          const va = a.vx * nx + a.vy * ny;
+          const vb = b.vx * nx + b.vy * ny;
+          if (va - vb > 0){
+            const diff = va - vb;
+            a.vx -= diff * nx; a.vy -= diff * ny;
+            b.vx += diff * nx; b.vy += diff * ny;
+          }
         }
       }
     }
+  }
+}
+
+/* 停下时把重叠的球轻轻推开——可穿球模式下它们可能刚好叠在一起，编号会糊 */
+function separateBalls(r, rounds){
+  for (let k = 0; k < rounds; k++){
+    for (let i = 0; i < r.balls.length; i++){
+      for (let j = i + 1; j < r.balls.length; j++){
+        const a = r.balls[i], b = r.balls[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy);
+        const min = a.r + b.r + 2;
+        if (d < min){
+          const nx = d > 0.0001 ? dx / d : 1;
+          const ny = d > 0.0001 ? dy / d : 0;
+          const push = (min - d) * 0.5;
+          a.x -= nx * push; a.y -= ny * push;
+          b.x += nx * push; b.y += ny * push;
+        }
+      }
+    }
+    r.balls.forEach(b => {
+      const dx = b.x - TRACK_C, dy = b.y - TRACK_C;
+      const d = Math.hypot(dx, dy);
+      const max = TRACK_R - b.r;
+      if (d > max && d > 0.0001){
+        b.x = TRACK_C + dx / d * max;
+        b.y = TRACK_C + dy / d * max;
+      }
+    });
   }
 }
 
@@ -2175,7 +2312,7 @@ function updateTrack(now){
   r.lastNow = now;
   r.gameT += dt;
 
-  const HL = 2000;
+  const HL = (r.cfg.hl || 2) * 1000;
   const moveMs = r.cfg.sec * 1000;
   const total = HL + moveMs;
 
@@ -2268,6 +2405,7 @@ function enterTrackAnswer(){
   r.picked = [];
   r.trackLocked = false;
   r.end = performance.now();
+  separateBalls(r, 14);          // 可穿球模式下可能正好叠在一起，先推开再编号
   r.balls.forEach(b => {
     b.vx = 0; b.vy = 0;
     // 最后一帧的碰撞可能把球挤出边界一点，停下时再夹一次，保证编号完整落在场地里
@@ -2453,7 +2591,8 @@ function scoreDigits(r){
   const total = Math.max(1, r.targets ? r.targets.length : 1);
   const hits = r.hits || 0;
   const wrong = r.errors || 0;
-  return clamp(Math.round(((hits - wrong) / total) * 100), 0, 100);
+  // 误选按 1.5 倍扣：避免「全选 10 个」在 8 目标时还能拿 75 分
+  return clamp(Math.round(((hits - wrong * 1.5) / total) * 100), 0, 100);
 }
 
 function scoreTrack(r){
@@ -2521,10 +2660,11 @@ function showResult(){
   });
   if (P().history.length > 300) P().history = P().history.slice(-300);
 
-  // 解锁：必须打完整场五科、总分 ≥80、且没有一科低于 70；同时只能推进当前最高档（防跳级）
+  // 解锁：必须打完整场五科且过当前档的线；LV.5→LV.6 用地狱（王牌）线
   let unlocked = 0;
   const prevUnlock = store.unlock;
-  if (unlockEligible(S.results, S.mode) && S.level < 5 && store.unlock === S.level){
+  const gate = gateForLevel(S.level);
+  if (unlockEligible(S.results, S.mode, S.level) && S.level < LEVELS.length && store.unlock === S.level){
     store.unlock = S.level + 1;
     unlocked = store.unlock;
   }
@@ -2554,11 +2694,11 @@ function showResult(){
   else if (total >= 45){ grade="C"; label="还能救"; note="反应慢半拍不是笨，是干扰没压住。先从低一档练起，把手感找回来。"; }
   else { grade="D"; label="刚起步"; note="别急，注意力本来就是练出来的。降一档、不限时那种，先熟悉规则再来。"; }
   if (unlocked) note += " LV." + unlocked + " 已解锁 —— 下一档在等你。";
-  if (S.level < 5 && !unlocked){
+  if (S.level < LEVELS.length && !unlocked){
     if (!isFull) note += " 单项练习不解锁；解锁要打完整场五科。";
     else if (store.unlock === S.level){
       const weak = S.results.slice().sort((a, b) => a.score - b.score)[0];
-      note += " 解锁要 " + UNLOCK_RULE + "；这次最弱的是 " + META[weak.id].name + " " + weak.score + " 分。";
+      note += " 解锁要 " + gate.text + "；这次最弱的是 " + META[weak.id].name + " " + weak.score + " 分。";
     }
   }
 
@@ -2674,7 +2814,7 @@ const MILESTONES = [
   { id:"streak7", ic:"🗓️", nm:"连练 7 天", ds:"连续 7 天训练",  test: s => s.streak >= 7 },
   { id:"vol10",   ic:"📈", nm:"十局",      ds:"累计 10 局",     test: s => s.runs >= 10 },
   { id:"vol50",   ic:"🚀", nm:"五十局",    ds:"累计 50 局",     test: s => s.runs >= 50 },
-  { id:"allin",   ic:"🏆", nm:"全档解锁",  ds:"五档全部解锁",   test: s => s.unlock >= 5 }
+  { id:"allin",   ic:"🏆", nm:"全档解锁",  ds:"六档全部解锁",   test: s => s.unlock >= LEVELS.length }
 ];
 
 function calcStreak(history){
@@ -2800,11 +2940,12 @@ function renderLevelProgress(){
   box.innerHTML = LEVELS.map(lv => {
     const sc = P().best[String(lv.id)] || 0;
     const locked = !isUnlocked(lv.id);
+    const gate = gateForLevel(lv.id - 1);
     return '<div class="lp-row' + (locked ? " locked" : "") + '">' +
         '<span class="n">LV.' + lv.id + ' ' + lv.name + '</span>' +
         '<span class="bar"><i data-w="' + sc + '"></i></span>' +
         '<span class="v">' + (locked ? "🔒" : sc) + '</span>' +
-        (locked ? '<span class="lock-txt">通关 LV.' + (lv.id - 1) + '：' + UNLOCK_SHORT + '</span>' : '') +
+        (locked ? '<span class="lock-txt">通关 LV.' + (lv.id - 1) + '：' + gate.shortCard + '</span>' : '') +
       '</div>';
   }).join("");
   requestAnimationFrame(() => { $$("#levelProgress .bar i").forEach(e => { e.style.width = e.dataset.w + "%"; }); });
@@ -2905,7 +3046,7 @@ function importBackup(text){
     n = 1;
   }
 
-  if (Number(d.unlock) > store.unlock) store.unlock = clamp(Number(d.unlock), 1, 5);
+  if (Number(d.unlock) > store.unlock) store.unlock = clamp(Number(d.unlock), 1, LEVELS.length);
 
   if (!store.profiles[store.player]) store.player = Object.keys(store.profiles)[0] || "训练者";
   saveStore();
@@ -3057,9 +3198,9 @@ $("#aidSwitch").addEventListener("keydown", e => {
 });
 
 $("#unlockAllBtn").addEventListener("click", () => {
-  store.unlock = 5; saveStore(); renderLevels(); renderBest(); renderGrowth();
+  store.unlock = LEVELS.length; saveStore(); renderLevels(); renderBest(); renderGrowth();
   SFX.unlock();
-  toast("五档全部解锁了");
+  toast("六档全部解锁了");
 });
 
 /* 备份导出 / 导入 */
@@ -3258,6 +3399,8 @@ if (/[?&]test=1/.test(location.search)){
     get results(){ return S.results; },
     get store(){ return store; },
     unlockEligible: unlockEligible,
+    planDigitSlots: planDigitSlots,
+    RADICALS: RADICALS,
     LEVELS: LEVELS,
     ORDER: ORDER
   };
